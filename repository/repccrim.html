@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10392b">
+  <title>Criminology Program Chair | UC-CCJE Datadrive</title>
+  <link rel="icon" type="image/png" href="../i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #0e2b20;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #86b797; outline-offset: 4px; }
+    .container { width: min(1260px, calc(100% - 72px)); margin-inline: auto; }
+    .site-header { background: var(--white); border-bottom: 3px solid #7da58a; }
+    .masthead { display: flex; justify-content: center; padding: 21px 0 23px; }
+    .brand { display: grid; grid-template-columns: 106px minmax(0, auto) 106px; gap: 24px; align-items: center; width: fit-content; max-width: 100%; }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university { display: block; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35; }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; line-height: 1.2; letter-spacing: -.028em; max-width: 760px; }
+
+
+    body { background: var(--paper); }
+    main { flex: 1; }
+    .directory-header { background: linear-gradient(118deg, var(--pine), #225a41); color: var(--white); }
+    .directory-header-inner { padding: 38px 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .directory-context { color: #cde2d1; font-size: .82rem; font-weight: 700; margin-bottom: 6px; letter-spacing: .035em; }
+    .directory-title { color: var(--white); font-size: clamp(2.3rem, 4.6vw, 3.75rem); line-height: 1.1; font-weight: 760; letter-spacing: -.045em; }
+    .directory-description { color: #dbeae0; font-size: 1rem; margin-top: 9px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .header-link { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 11px 17px; border: 1px solid #90b29b; color: white; font-size: .86rem; font-weight: 700; border-radius: 7px; line-height: 1.25; transition: background 150ms ease; }
+    .header-link:hover { background: #ffffff14; }
+    .header-link.home { background: var(--white); color: var(--pine); border-color: var(--white); }
+    .header-link.home:hover { background: var(--sage); border-color: var(--sage); }
+
+    .directory-section { padding: 36px 0 52px; }
+    .directory-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; gap: 20px; }
+    .panel { border: 1px solid var(--border); border-radius: 14px; background: var(--white); overflow: hidden; box-shadow: 0 5px 17px #143e2510; }
+    .panel-heading { padding: 20px 25px; background: var(--mist); border-bottom: 1px solid var(--border); }
+    .panel-heading h2 { font-size: clamp(1.22rem, 2.4vw, 1.55rem); color: var(--pine); font-weight: 750; line-height: 1.25; letter-spacing: -.025em; }
+    .category { padding: 18px 25px; border-bottom: 1px solid var(--border); }
+    .category:last-child { border-bottom: 0; }
+    .category-label { color: var(--ink); font-size: .99rem; font-weight: 750; line-height: 1.35; margin: 0 0 8px; }
+    .link-stack { display: grid; gap: 5px; }
+    .file-link { display: flex; gap: 12px; align-items: center; justify-content: space-between; color: var(--green); font-weight: 650; font-size: .93rem; line-height: 1.45; padding: 9px 11px; margin-inline: -11px; border-radius: 7px; }
+    .file-link:hover { background: var(--mist); color: var(--pine); }
+    .file-link:focus-visible { outline-offset: 1px; }
+    .arrow { display: inline-block; flex: 0 0 auto; font-size: 1.18rem; line-height: 1; font-weight: 650; }
+    .pc-links { margin: 0; padding: 0 25px; list-style: none; }
+    .pc-links li + li { border-top: 1px solid var(--border); }
+    .pc-link { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 18px 11px; margin-inline: -11px; border-radius: 7px; color: var(--green); }
+    .pc-link:hover { background: var(--mist); color: var(--pine); }
+    .pc-link:focus-visible { outline-offset: 1px; }
+    .pc-label { display: block; color: var(--pine); font-size: 1rem; line-height: 1.35; font-weight: 750; }
+    .pc-description { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 5px; }
+    .access-note { margin: 23px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.65; }
+    .site-footer { text-align: center; padding: 23px 18px; background: var(--pine); color: #c4d8c8; font-size: .79rem; }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 20px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      .directory-header-inner { align-items: flex-start; flex-direction: column; padding: 30px 0 33px; gap: 20px; }
+      .directory-section { padding: 27px 0 41px; }
+      .directory-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      .directory-title { font-size: 2.25rem; }
+      .header-link { padding: 10px 14px; }
+      .panel-heading { padding: 18px 20px; }
+      .category { padding: 17px 20px; }
+      .pc-links { padding-inline: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; transform: none !important; } }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="../i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="directory-header" aria-labelledby="directory-title">
+      <div class="container directory-header-inner">
+        <div>
+          <p class="directory-context">Datadrive · Program Chair</p>
+          <h1 class="directory-title" id="directory-title">Bachelor of Science in Criminology</h1>
+          <p class="directory-description">Program documents and administrative records</p>
+        </div>
+        <nav class="header-actions" aria-label="Datadrive navigation">
+          <a class="header-link" href="rewarning.html">Return to Datadrive</a>
+          <a class="header-link home" href="https://ucfaculty.github.io/">Home</a>
+        </nav>
+      </div>
+    </section>
+    <section class="directory-section" aria-label="Criminology program folders">
+      <div class="container">
+        <div class="directory-grid">
+          <section class="panel" aria-labelledby="program-heading">
+            <div class="panel-heading"><h2 id="program-heading">Academic and Program Files</h2></div>
+            <div class="category">
+              <h3 class="category-label">Academic Concerns</h3>
+              <div class="link-stack">
+                <a class="file-link" href="https://drive.google.com/drive/folders/1CXQHNcqFc7Sp-eMsg3EVD51J0xcnMEdl?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>School Calendar</span><span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="category">
+              <h3 class="category-label">Documentation</h3>
+              <div class="link-stack">
+                <a class="file-link" href="https://drive.google.com/drive/folders/1SNJghA6xYpGC0GEJt6vP4S1m8W56icLx?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>Minutes of Meetings</span><span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="file-link" href="https://drive.google.com/drive/folders/1Df-uGMJ7NesRMSYmrvu5esGTfX8GB96C?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>Documentation and Reports (Other Documentation)</span><span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="category">
+              <h3 class="category-label">End-Term Requirements</h3>
+              <div class="link-stack">
+                <a class="file-link" href="https://drive.google.com/drive/folders/11_vP7rLr_HNes-7sLdp4-e7zYTmYck6x?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>End Term</span><span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="category">
+              <h3 class="category-label">Forms and Templates</h3>
+              <div class="link-stack">
+                <a class="file-link" href="https://drive.google.com/drive/folders/1HzXQj0LxHBmd_RHFWyLoTw1muavvfUeA?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>Portfolio Template</span><span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="category">
+              <h3 class="category-label">Key Result Areas (KRAs)</h3>
+              <div class="link-stack">
+                <a class="file-link" href="https://drive.google.com/drive/folders/1T8mrH28qtIWuEtu8uCGt7fxg9TJ1WFY5?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>BS Criminology KRA</span><span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="pc-heading">
+            <div class="panel-heading"><h2 id="pc-heading">Program Chair's Corner</h2></div>
+            <ul class="pc-links">
+              <li>
+                <a class="pc-link" href="https://drive.google.com/drive/folders/1CsfJpaojB3_lHWuWamraq3tNXJUZfMNs?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <span><span class="pc-label">Program Chair’s Report</span><span class="pc-description">Academic year / trimester</span></span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="pc-link" href="https://drive.google.com/drive/folders/1I2ggAeRcPY04Dgbci9U5OF1yyn0hbhz0?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <span><span class="pc-label">Course Offerings</span><span class="pc-description">Academic year / trimester</span></span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="pc-link" href="https://drive.google.com/drive/folders/1KXg3DHnCuZD-vTuhfynF8vVd7GMSQPzU?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <span><span class="pc-label">Faculty Loadings</span><span class="pc-description">Academic year / trimester</span></span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="pc-link" href="https://drive.google.com/drive/folders/1_y2fG-DcXrm_T116OdDf7II907N6nMZR?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <span><span class="pc-label">Memo</span><span class="pc-description">Program chair communications</span></span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <p class="access-note">All folder links open in a new tab. Sign in using an authorized Google account; file access is controlled by Google Drive sharing permissions.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">University of the Cordilleras · College of Criminal Justice Education</footer>
+  <script>
+    document.querySelectorAll('.brand-logo').forEach(logo => {
+      const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+      logo.addEventListener('error', hideIfMissing);
+      if (logo.complete) hideIfMissing();
+    });
+  </script>
+</body>
+</html>
