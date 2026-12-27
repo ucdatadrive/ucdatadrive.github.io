@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#100b20">
+  <title>Datadrive | Dr. Darlyn D. Tagarino</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0815;
+      --surface: #171126;
+      --violet: #ae82ff;
+      --pink: #ff7cd9;
+      --text: #f9f6ff;
+      --muted: #c8bde0;
+      --border: #ffffff20;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--background); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+    h1, p { margin: 0; }
+    :focus-visible { outline: 3px solid #e9b8ff; outline-offset: 5px; }
+    .page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 48%, #1e103b 0%, transparent 60%);
+    }
+    .ambient, .grid-texture { position: absolute; z-index: -1; inset: 0; pointer-events: none; overflow: hidden; }
+    .grid-texture {
+      opacity: .18;
+      background-image: linear-gradient(#c8a7ff18 1px, transparent 1px), linear-gradient(90deg, #c8a7ff18 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+    }
+    .aurora {
+      position: absolute; width: 70vw; max-width: 750px; aspect-ratio: 1;
+      border-radius: 50%; filter: blur(54px); opacity: .29;
+      will-change: transform; animation: drift 16s ease-in-out infinite alternate;
+    }
+    .aurora.violet { left: -20%; top: -34%; background: radial-gradient(circle, #8b30ff 2%, #6427f33b 43%, transparent 70%); }
+    .aurora.pink { right: -24%; bottom: -32%; background: radial-gradient(circle, #f317b5 1%, #a22cd348 44%, transparent 72%); animation-delay: -7s; animation-direction: alternate-reverse; }
+    @keyframes drift {
+      0% { transform: translate3d(-20px,-18px,0) scale(.92); }
+      100% { transform: translate3d(65px,45px,0) scale(1.15); }
+    }
+    main { flex: 1; display: grid; place-items: center; padding: 35px 22px; }
+    .portal {
+      position: relative; width: min(660px, 100%); padding: 1px; border-radius: 24px;
+      background: linear-gradient(125deg, #ac6aff, #514074 42%, #d749bf 78%, #eaaaff);
+      background-size: 185% 185%;
+      box-shadow: 0 0 45px #8a3de42b, 0 20px 75px #0008;
+      animation: border-glow 11s ease-in-out infinite alternate;
+    }
+    @keyframes border-glow { from { background-position: 0% 35%; } to { background-position: 100% 65%; } }
+    .portal-content {
+      position: relative; overflow: hidden; border-radius: 23px; padding: 46px 44px 40px;
+      text-align: center; background: linear-gradient(150deg, #211635f5, #140e23fd 59%, #21132afc);
+    }
+    .folder-orbit {
+      width: 83px; height: 83px; display: grid; place-items: center; margin: 0 auto 22px;
+      border-radius: 25px; position: relative;
+      background: #a16aff0e; border: 1px solid #ba92ff66;
+      box-shadow: inset 0 0 18px #a674ff20, 0 0 23px #a674ff28;
+      animation: float 4.8s ease-in-out infinite;
+    }
+    .folder-orbit::before {
+      content: ""; position: absolute; inset: -7px; border-radius: 30px;
+      border: 1px solid #b18cff32; animation: orbit-pulse 4.8s ease-in-out infinite;
+    }
+    .folder-shape {
+      position: relative; width: 43px; height: 32px; margin-top: 6px;
+      border: 1px solid #c9a8ff; border-radius: 4px 7px 6px 6px;
+      background: linear-gradient(145deg, #a96bff, #8246ed);
+      box-shadow: 0 0 18px #9d5dff4a;
+    }
+    .folder-shape::before {
+      content: ""; position: absolute; top: -8px; left: -1px; width: 20px; height: 9px;
+      border: 1px solid #c9a8ff; border-bottom: 0; border-radius: 5px 5px 0 0; background: #a96bff;
+    }
+    .folder-shape::after {
+      content: ""; position: absolute; inset: 8px -1px -1px;
+      border: 1px solid #dbb9ff; border-radius: 3px 5px 6px 6px;
+      background: linear-gradient(155deg, #d3acff, #a96bff 60%, #b960f6);
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes orbit-pulse { 0%,100% { opacity: .45; transform: scale(.99); } 50% { opacity: .95; transform: scale(1.035); } }
+    .portal-label { color: #cdb4ff; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 13px; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.45rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.12; overflow-wrap: anywhere; }
+    .recipient {
+      display: block; margin-top: 5px; color: #c6a2ff;
+      background: linear-gradient(100deg, #cdaeff 10%, #edb1ff 54%, #ff9ddd 92%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .description { max-width: 455px; margin: 17px auto 26px; color: var(--muted); font-size: 1.01rem; line-height: 1.65; }
+    .drive-link {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      gap: 18px; min-height: 56px; min-width: 225px; max-width: 100%; padding: 15px 27px;
+      color: #140821; font-weight: 800; line-height: 1.25; font-size: .99rem;
+      border: 1px solid #e4c8ff; border-radius: 11px; overflow: hidden;
+      background: linear-gradient(105deg, #bba0ff, #e0a6ff 53%, #f997dc);
+      box-shadow: 0 0 27px #a66cff4a, 0 7px 22px #05000e6b;
+      transition: transform 170ms ease, box-shadow 170ms ease;
+    }
+    .drive-link::before {
+      content: ""; width: 42%; height: 170%; position: absolute; top: -35%; left: -70%;
+      pointer-events: none; opacity: .4; transform: skewX(-23deg);
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      animation: sheen 7s ease-in-out infinite;
+    }
+    @keyframes sheen { 0%, 57% { left: -70%; } 78%, 100% { left: 150%; } }
+    .drive-link:hover { transform: translateY(-3px); box-shadow: 0 0 37px #bf87ff78, 0 9px 25px #05000e82; }
+    .drive-link:active { transform: translateY(0); }
+    .drive-link span { position: relative; }
+    .arrow { font-size: 1.23rem; line-height: 1; }
+    .portal-foot { margin-top: 23px; font-size: .82rem; color: #bfb0d8; }
+    .portal-foot a { color: #d2bfff; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+    .portal-foot a:hover { color: #fff; }
+
+    @media (max-width: 520px) {
+      main { padding: 26px 16px; }
+      .portal { border-radius: 18px; }
+      .portal-content { padding: 34px 20px 29px; border-radius: 17px; }
+      .folder-orbit { width: 69px; height: 69px; border-radius: 20px; margin-bottom: 19px; }
+      .folder-orbit::before { border-radius: 25px; }
+      .portal-label { font-size: .66rem; letter-spacing: .13em; }
+      h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+      .description { font-size: .94rem; margin: 15px auto 22px; }
+      .drive-link { min-width: 0; width: 100%; max-width: 300px; min-height: 53px; padding: 14px 16px; }
+      .aurora { width: 105vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="ambient" aria-hidden="true"><span class="aurora violet"></span><span class="aurora pink"></span></div>
+    <div class="grid-texture" aria-hidden="true"></div>
+    <main>
+      <section class="portal" aria-labelledby="greeting">
+        <div class="portal-content">
+          <div class="folder-orbit" aria-hidden="true"><span class="folder-shape"></span></div>
+          <p class="portal-label">Datadrive</p>
+          <h1 id="greeting">Welcome,<span class="recipient">Dr. Darlyn D. Tagarino</span></h1>
+          <p class="description">Click below to open your Datadrive.</p>
+          <a class="drive-link" href="https://drive.google.com/drive/folders/1WMg_CQgiMKtjJeDoouqr9pfSyZskts1i?usp=drive_link" target="_blank" rel="noopener noreferrer"><span>Open Datadrive</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="portal-foot"><a href="rewarning.html">Back to access notice</a></p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
