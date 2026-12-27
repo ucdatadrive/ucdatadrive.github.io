@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the academic programs, faculty, student resources, Vision, Mission and Objectives, CCJE Bulletin Board, and Datadrive of the College of Criminal Justice Education, University of the Cordilleras.">
+  <meta name="theme-color" content="#10392b">
+  <title>College of Criminal Justice Education | University of the Cordilleras</title>
+  <link rel="icon" type="image/png" href="i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      --max: 1260px;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.028em; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); color: var(--pine); font-weight: 720; }
+    :focus-visible { outline: 3px solid #8abc9b; outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 72px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; z-index: 100; left: 16px; top: -100px;
+      padding: 12px 18px; background: var(--white); color: var(--pine);
+      border: 2px solid var(--green); border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Two actual institutional marks framing a centered masthead. */
+    .site-header { background: var(--white); }
+    .masthead { display: flex; justify-content: center; padding: 23px 0 25px; }
+    .brand {
+      display: grid; grid-template-columns: 106px minmax(0, auto) 106px;
+      gap: 24px; align-items: center; width: fit-content; max-width: 100%;
+    }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university {
+      display: block; color: var(--green); font-size: .82rem; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35;
+    }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; max-width: 760px; }
+    .nav-bar { background: var(--pine); color: var(--white); border-bottom: 3px solid #7da58a; }
+    .nav-container { display: flex; align-items: center; justify-content: center; }
+    .site-nav { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1.5vw, 26px); width: 100%; }
+    .site-nav a {
+      color: #e6efe8; font-weight: 650; font-size: .91rem; white-space: nowrap;
+      min-height: 56px; display: inline-flex; justify-content: center; align-items: center;
+      padding: 12px 13px; position: relative;
+    }
+    .site-nav a:hover { color: var(--white); background: #ffffff0e; }
+    .site-nav a[aria-current="page"]::after {
+      content: ""; position: absolute; height: 3px;
+      left: 13px; right: 13px; bottom: 0; background: #bcd7c1;
+    }
+    .site-nav .nav-drive {
+      min-height: 38px; margin: 8px 0 8px 8px; border-radius: 7px;
+      padding: 8px 15px; background: #e1eee4; color: var(--pine); gap: 10px;
+    }
+    .site-nav .nav-drive:hover { background: var(--white); color: var(--pine); }
+    .arrow { font-size: 1.15em; line-height: 1; }
+    .menu-toggle {
+      display: none; align-items: center; gap: 10px; color: var(--white);
+      background: transparent; border: 0; padding: 14px 0; font-weight: 650;
+      cursor: pointer;
+    }
+    .menu-toggle[hidden] { display: none; }
+    .menu-toggle span { display: inline-block; position: relative; width: 16px; height: 12px; border-top: 2px solid; border-bottom: 2px solid; }
+    .menu-toggle span::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid; }
+
+    /* Keep the full 2048 × 1365 laboratory photograph at every screen size. */
+    .hero { padding: 28px 0 0; }
+    .hero-inner {
+      display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      border-radius: 18px; overflow: hidden; background: var(--forest);
+      box-shadow: 0 14px 40px #123a2910;
+    }
+    .hero-copy {
+      display: flex; flex-direction: column; justify-content: center; min-width: 0;
+      padding: clamp(28px, 4vw, 58px);
+      color: var(--white);
+      background: linear-gradient(145deg, #10392b, #20543c);
+    }
+    .hero-title { color: var(--white); font-size: clamp(2.7rem, 4.15vw, 4.5rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 750; margin-bottom: 19px; }
+    .hero-description { color: #dbeae0; font-size: clamp(.96rem, 1.2vw, 1.07rem); line-height: 1.72; margin-bottom: 26px; max-width: 465px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+      min-height: 47px; padding: 12px 19px; border-radius: 8px;
+      font-size: .92rem; font-weight: 750; line-height: 1.35; transition: background 150ms ease;
+    }
+    .btn-light { background: #fff; color: var(--pine); }
+    .btn-light:hover { background: #e3efe5; }
+    .bulletin-note { color: #d5e5d9; font-size: .82rem; margin-top: 12px; line-height: 1.6; max-width: 380px; }
+    .hero-media {
+      margin: 0; display: flex; align-items: center; justify-content: center;
+      min-height: 0; min-width: 0; overflow: hidden; background: #214d38;
+    }
+    .hero-image { width: 100%; height: auto; aspect-ratio: 2048 / 1365; object-fit: contain; }
+    .hero-image[hidden] { display: none; }
+    .hero-media.image-missing { aspect-ratio: 2048 / 1365; background: linear-gradient(135deg, #3e6c50, #173e2d); }
+
+    .section { padding: 68px 0; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading h2 { margin-bottom: 8px; }
+    .section-heading p { color: var(--muted); max-width: 680px; font-size: .98rem; }
+    .program-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .program-panel {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: var(--white); box-shadow: 0 5px 15px #203c2910;
+    }
+    .panel-heading { display: flex; align-items: center; padding: 20px 25px; background: #e4eee6; border-bottom: 1px solid var(--border); }
+    .panel-heading h3 { color: var(--pine); font-weight: 750; font-size: 1.22rem; }
+    .program-list { list-style: none; padding: 0 25px; margin: 0; }
+    .program-list li {
+      min-height: 91px; display: flex; align-items: center; gap: 14px;
+      justify-content: space-between; padding: 17px 0; border-bottom: 1px solid var(--border);
+    }
+    .program-list li:last-child { border: 0; }
+    .program-name { font-size: 1.02rem; color: var(--ink); font-weight: 650; }
+    .program-website { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+    .program-website:hover { color: var(--pine); }
+    .program-website span { margin-left: 4px; font-size: .9em; }
+    .program-level { display: block; color: var(--muted); font-size: .79rem; margin-top: 2px; }
+    .status {
+      display: inline-flex; flex-shrink: 0; border: 1px solid #cbdccd; background: #edf4ed;
+      color: #345741; font-size: .74rem; font-weight: 700; padding: 5px 10px; border-radius: 6px;
+    }
+
+    .about-section { padding: 66px 0 74px; background: var(--mist); border-top: 1px solid var(--border); }
+    .vmo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .vmo-panel { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 31px; }
+    .vmo-panel h3 { font-size: 1.34rem; font-weight: 720; color: var(--pine); margin-bottom: 12px; }
+    .vmo-panel p, .vmo-panel li { font-size: .96rem; line-height: 1.83; color: var(--ink); }
+    .vmo-statement + .vmo-statement { margin-top: 25px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .objectives-list { margin: 16px 0 0; padding-left: 1.55rem; }
+    .objectives-list li { padding-left: 8px; margin-bottom: 12px; }
+    .objectives-list li:last-child { margin-bottom: 0; }
+    .objectives-list li::marker { color: var(--green); font-weight: 750; }
+
+    .site-footer { padding: 34px 0; background: var(--pine); color: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-name { font-size: 1.05rem; font-weight: 720; line-height: 1.45; margin-bottom: 4px; }
+    .footer-university, .footer-location { color: #bfd4c5; font-size: .88rem; }
+
+    @media (max-width: 1060px) {
+      .container { width: calc(100% - 48px); }
+      .brand { grid-template-columns: 90px minmax(0, auto) 90px; gap: 16px; }
+      .brand-logo { width: 66px; height: 77px; }
+      .brand-logo.ccje { width: 81px; height: 77px; }
+      .site-nav a { padding-inline: 9px; font-size: .85rem; }
+      .site-nav a[aria-current="page"]::after { left: 9px; right: 9px; }
+      .hero-copy { padding: 30px; }
+      .hero-title { font-size: clamp(2.6rem, 4.5vw, 3.5rem); }
+      .vmo-panel { padding: 24px; }
+    }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 21px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      .nav-container { display: block; }
+      .menu-toggle { display: flex; }
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 0 0 12px; }
+      .site-nav a { min-height: 44px; justify-content: flex-start; padding: 10px 12px; white-space: normal; border-radius: 6px; }
+      .site-nav a[aria-current="page"] { background: #ffffff14; }
+      .site-nav a[aria-current="page"]::after { content: none; }
+      .site-nav .nav-drive { margin: 0; justify-content: space-between; min-height: 44px; }
+      .js .site-nav[data-open="false"] { display: none; }
+      .hero { padding-top: 18px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-copy { padding: 35px 28px 30px; }
+      .hero-title { font-size: clamp(2.6rem, 7vw, 3.6rem); }
+      .hero-description { max-width: 620px; margin-bottom: 20px; }
+      .hero-media { min-height: 0; }
+      .section { padding: 45px 0; }
+      .section-heading { margin-bottom: 20px; }
+      .program-grid { grid-template-columns: 1fr; gap: 14px; }
+      .program-list li { min-height: 80px; }
+      .about-section { padding: 45px 0 49px; }
+      .vmo-grid { grid-template-columns: 1fr; gap: 14px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      .hero-copy { padding: 28px 22px; }
+      .hero-title { font-size: 2.55rem; }
+      .hero-inner, .program-panel, .vmo-panel { border-radius: 12px; }
+      .program-list { padding-inline: 18px; }
+      .panel-heading { padding: 18px; }
+      .program-list li { flex-wrap: wrap; gap: 5px; }
+      .program-name { font-size: .96rem; }
+      .vmo-panel { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <h1 class="college">College of Criminal Justice Education</h1>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="container nav-container">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span>Navigation</button>
+        <nav class="site-nav" id="site-nav" data-open="false" aria-label="Main navigation">
+          <a href="https://ucfaculty.github.io/" aria-current="page">Home</a>
+          <a href="#vmo" aria-label="About / VMO: Vision, Mission and Objectives">About / VMO</a>
+          <a href="content/coacademicprogram.html">Academics</a>
+          <a href="content/cofacultystaff.html">Faculty &amp; Staff</a>
+          <a href="content/coresource.html">Resource Hub</a>
+          <a class="nav-drive" href="repository/rewarning.html">Datadrive <span class="arrow" aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h2 class="hero-title" id="hero-heading">We serve<br>and protect.</h2>
+          <p class="hero-description">Advancing education, research, and professional training in criminal justice, forensic science, and public service.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="https://www.facebook.com/groups/986147335167086" target="_blank" rel="noopener noreferrer">CCJE Bulletin Board <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="bulletin-note">Students should join the Facebook group for college announcements.</p>
+        </div>
+        <figure class="hero-media">
+          <img class="hero-image" src="i_ccjehero.png" width="2048" height="1365" alt="Two people in laboratory coats, gloves, and protective eyewear examine a bottle under blue light in a forensic science laboratory." fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="programs" aria-labelledby="programs-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="programs-heading">Academic programs</h2>
+            <p>Undergraduate and graduate degree programs in the criminal justice disciplines.</p>
+          </div>
+        </div>
+        <div class="program-grid">
+          <article class="program-panel">
+            <div class="panel-heading">
+              <h3>Undergraduate</h3>
+            </div>
+            <ul class="program-list">
+              <li><span class="program-name">Bachelor of Science in Criminology</span></li>
+              <li><span class="program-name">Bachelor of Science in Cybercriminology</span><span class="status">Upcoming</span></li>
+              <li><a class="program-name program-website" href="https://ucforensics.github.io/" target="_blank" rel="noopener noreferrer">Bachelor of Forensic Science <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </article>
+          <article class="program-panel">
+            <div class="panel-heading">
+              <h3>Graduate</h3>
+            </div>
+            <ul class="program-list">
+              <li><div><span class="program-name">Master of Science in Criminal Justice</span><span class="program-level">Master's degree</span></div></li>
+              <li><div><span class="program-name">Master of Science in Forensic Science</span><span class="program-level">Master's degree</span></div></li>
+              <li><div><span class="program-name">Doctor of Philosophy in Criminal Justice</span><span class="program-level">Doctoral degree</span></div></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="vmo" aria-labelledby="vmo-heading">
+      <div class="container">
+        <div class="section-heading vmo-heading">
+          <div>
+            <h2 id="vmo-heading">Vision, Mission and Objectives</h2>
+            <p>College of Criminal Justice Education</p>
+          </div>
+        </div>
+        <div class="vmo-grid">
+          <article class="vmo-panel">
+            <div class="vmo-statement" id="vision">
+              <h3>Vision</h3>
+              <p>The College of Criminal Justice Education, adhering to the UC Philosophy, recognizes its vital role in enhancing relevant and responsive education in the field of Criminal Justice. Into the 21st century, the College of Criminal Justice Education as a center of excellence envisions itself as an institution providing quality instruction and effective training for those who are deserving; to be recognized not only in the Philippines, but in the entire Asia as a producer of the finest graduates who can ably adapt with modernization and capable of applying latest technology and modern techniques in Law, Law Enforcement Administration, Criminal Sociology, Crime Detection and Investigation, Forensic Science and Correctional Administration.</p>
+            </div>
+            <div class="vmo-statement" id="mission">
+              <h3>Mission</h3>
+              <p>The College of Criminal Justice Education shall produce graduates who are spiritually, morally, mentally, physically and emotionally prepared to enter the realms of Law, Law Enforcement Administration, Criminal Sociology, Crime Detection and Investigation, Forensic Science and Correctional Administration professions.</p>
+            </div>
+          </article>
+          <article class="vmo-panel objectives-panel" id="objectives">
+            <h3>Objectives</h3>
+            <p>Towards these ends, the College of Criminal Justice Education exerts its utmost effort to:</p>
+            <ol class="objectives-list">
+              <li>Provide the basic concepts and skills in Law, Law Enforcement Administration, Criminal Sociology, Crime Detection and Investigation, Forensic Science and Correctional Administration so that graduates will satisfy both national and global standards.</li>
+              <li>Enrich knowledge of constitutional and civic laws to flourish as devoted citizens of the country who shall be models of integrity and trustworthiness.</li>
+              <li>Deepen awareness of the different socio-ethnic cultures, ethical standards of leadership, and discipline.</li>
+              <li>Elevate the level of their patriotism and service to the people, the community, and the world; and</li>
+              <li>Initiate a research culture in the College where students and faculty members produce research papers useful in the development of a progressive nation.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">College of Criminal Justice Education</p>
+        <p class="footer-university">University of the Cordilleras</p>
+      </div>
+      <p class="footer-location">Baguio City, Philippines</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const button = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#site-nav');
+      if (!button || !nav) return;
+      document.documentElement.classList.add('js');
+      button.hidden = false;
+      const setMenu = (open) => {
+        button.setAttribute('aria-expanded', String(open));
+        nav.dataset.open = String(open);
+      };
+      button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      // Keep the institutional text visible during initial deployment if an asset is missing.
+      document.querySelectorAll('.brand-logo').forEach((logo) => {
+        const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+        logo.addEventListener('error', hideIfMissing);
+        if (logo.complete) hideIfMissing();
+      });
+      const hero = document.querySelector('.hero-image');
+      if (hero) {
+        const handleMissingHero = () => {
+          if (hero.naturalWidth) return;
+          hero.hidden = true;
+          hero.closest('.hero-media')?.classList.add('image-missing');
+        };
+        hero.addEventListener('error', handleMissingHero);
+        if (hero.complete) handleMissingHero();
+      }
+    })();
+  </script>
+</body>
+</html>
