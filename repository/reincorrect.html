@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10392b">
+  <title>Incorrect Passcode | UC-CCJE Datadrive</title>
+  <link rel="icon" type="image/png" href="../i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #0e2b20;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #86b797; outline-offset: 4px; }
+    .container { width: min(1260px, calc(100% - 72px)); margin-inline: auto; }
+    .site-header { background: var(--white); border-bottom: 3px solid #7da58a; }
+    .masthead { display: flex; justify-content: center; padding: 21px 0 23px; }
+    .brand { display: grid; grid-template-columns: 106px minmax(0, auto) 106px; gap: 24px; align-items: center; width: fit-content; max-width: 100%; }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university { display: block; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35; }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; line-height: 1.2; letter-spacing: -.028em; max-width: 760px; }
+
+
+    main { flex: 1; display: grid; place-items: center; padding: 45px 24px; background: radial-gradient(ellipse at 50% 0%, #285b40 0, #143b2a 43%, #0d281c 100%); }
+    .access-layout { width: min(1120px, 100%); display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); gap: 19px; align-items: start; }
+    .access-card, .game-card { background: var(--white); border: 1px solid #b8cbbd; border-radius: 15px; overflow: hidden; box-shadow: 0 14px 55px #05150c50; }
+    .access-card { display: flex; flex-direction: column; }
+    .access-heading { background: var(--pine); color: var(--white); border-bottom: 3px solid #7da58a; padding: 28px 30px; }
+    .access-label { color: #c9e0ce; font-size: .75rem; font-weight: 700; letter-spacing: .13em; margin-bottom: 10px; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 780; }
+    .access-body { display: flex; flex-direction: column; flex-grow: 1; padding: 30px; }
+    .access-body p { line-height: 1.7; font-size: .97rem; }
+    .access-body p + p { margin-top: 13px; }
+    .access-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 25px; margin-top: auto; }
+    .action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: .87rem; font-weight: 750; line-height: 1.2; min-height: 46px; padding: 11px 18px; border-radius: 7px; border: 1px solid transparent; cursor: pointer; transition: background 140ms ease, border-color 140ms ease; }
+    .retry, .primary { background: var(--forest); color: var(--white); }
+    .retry:hover, .primary:not(:disabled):hover { background: var(--green); }
+    .leave, .secondary { background: white; color: var(--pine); border-color: #b8cbbd; }
+    .leave:hover, .secondary:not(:disabled):hover { background: var(--mist); border-color: var(--green); }
+    .game-card { padding: 28px 30px; min-width: 0; }
+    .game-title { color: var(--pine); font-size: clamp(1.65rem, 3.1vw, 2.2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 750; margin-bottom: 6px; }
+    .game-description { color: var(--muted); font-size: .91rem; line-height: 1.6; margin-bottom: 20px; }
+    .game-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 15px; }
+    .stat { background: var(--mist); padding: 10px 15px; border-radius: 7px; }
+    .stat-label { display: block; font-size: .75rem; color: var(--muted); font-weight: 650; margin-bottom: 2px; }
+    .stat-value { display: block; font-size: 1.25rem; color: var(--pine); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .evidence-card { background: #e4eee6; padding: 17px 20px; border: 1px solid #cadccf; border-radius: 8px; margin-bottom: 14px; }
+    .evidence-label { font-size: .76rem; font-weight: 750; color: var(--green); letter-spacing: .06em; text-transform: uppercase; }
+    .evidence-text { font-size: 1rem; line-height: 1.65; font-weight: 650; color: var(--pine); margin-top: 5px; min-height: 3.2em; }
+    .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .choice { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 11px 13px; font-size: .86rem; font-weight: 650; line-height: 1.35; color: var(--ink); text-align: left; border: 1px solid #b9cdbc; background: var(--white); cursor: pointer; border-radius: 8px; transition: background 150ms ease, border-color 150ms ease; }
+    .choice:not(:disabled):hover { background: #e9f2ea; border-color: var(--green); }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice[data-state="correct"] { background: var(--green); color: white; border-color: var(--green); }
+    .choice[data-state="wrong"] { border: 2px solid #829287; background: #e0e6e0; color: var(--ink); padding: 10px 12px; }
+    .choice-mark { font-size: 1.25rem; line-height: 1; font-weight: 750; }
+    .stage-heading { color: var(--pine); font-size: .92rem; font-weight: 750; margin: 0 0 10px; }
+    .decision-summary { border-left: 3px solid var(--green); background: var(--mist); color: var(--ink); padding: 10px 13px; border-radius: 0 6px 6px 0; margin-bottom: 13px; font-size: .85rem; line-height: 1.55; }
+    .feedback { margin: 15px 0 13px; min-height: 3.5em; color: var(--muted); line-height: 1.6; font-size: .87rem; }
+    .feedback[data-result="true"] { color: var(--pine); font-weight: 650; }
+    .game-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .game-actions .action { min-height: 41px; font-size: .83rem; padding-inline: 15px; }
+    .action:disabled { background: #e5ede5; border-color: #d3ddd3; color: #77877a; cursor: not-allowed; }
+    .game-note { font-size: .76rem; color: var(--muted); line-height: 1.55; margin-top: 17px; border-top: 1px solid var(--border); padding-top: 13px; }
+    [hidden] { display: none !important; }
+    .site-footer { text-align: center; padding: 19px 18px; background: #0c291c; color: #c4d8c8; font-size: .79rem; }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 20px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      main { padding: 25px 18px 33px; }
+      .access-layout { grid-template-columns: 1fr; max-width: 680px; gap: 14px; }
+      .access-heading, .access-body, .game-card { padding: 24px 27px; }
+      h1 { font-size: clamp(2.2rem, 7vw, 3.15rem); }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      main { padding: 19px 14px 28px; }
+      .access-heading, .access-body, .game-card { padding: 21px 19px; }
+      .access-actions .action { flex: 1 1 105px; font-size: .82rem; }
+      .choice-grid { grid-template-columns: 1fr; gap: 7px; }
+      .choice { min-height: 46px; }
+      .evidence-card { padding: 15px; }
+      .evidence-text { font-size: 1.07rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="../i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="access-layout">
+      <section class="access-card" aria-labelledby="access-title">
+        <header class="access-heading">
+          <p class="access-label">Datadrive · Restricted access</p>
+          <h1 id="access-title">Passcode is incorrect.</h1>
+        </header>
+        <div class="access-body">
+          <p>The entered passcode does not correspond to an accessible page.</p>
+          <p><strong>Authorized personnel:</strong> return to the access notice and verify your passcode. If you are not authorized, leave this section.</p>
+          <div class="access-actions">
+            <a class="action retry" href="rewarning.html">TRY AGAIN <span aria-hidden="true">→</span></a>
+            <a class="action leave" href="https://ucdatadrive.github.io/">LEAVE PAGE</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-card" aria-labelledby="game-title">
+        <h2 id="game-title" class="game-title">Justice Decision Lab</h2>
+        <p class="game-description">Assess complex criminal justice scenarios. Choose the best response, then select the strongest justification. Both decisions count.</p>
+        <div id="game" hidden>
+          <div class="game-stats">
+            <div class="stat"><span class="stat-label">Case</span><span id="round-output" class="stat-value">1 / 8</span></div>
+            <div class="stat"><span class="stat-label">Points / possible</span><span id="score-output" class="stat-value">0 / 0</span></div>
+          </div>
+          <div class="evidence-card">
+            <p class="evidence-label" id="case-topic">Case scenario</p>
+            <p class="evidence-text" id="evidence-text"></p>
+          </div>
+          <p class="stage-heading" id="stage-heading">1 of 2 · Choose the best decision</p>
+          <p class="decision-summary" id="decision-summary" hidden></p>
+          <div class="choice-grid" role="group" aria-labelledby="stage-heading">
+              <button class="choice" type="button" data-state="neutral" aria-label="Option 1"><span class="choice-label"></span><span class="choice-mark" aria-hidden="true"></span></button>
+              <button class="choice" type="button" data-state="neutral" aria-label="Option 2"><span class="choice-label"></span><span class="choice-mark" aria-hidden="true"></span></button>
+              <button class="choice" type="button" data-state="neutral" aria-label="Option 3"><span class="choice-label"></span><span class="choice-mark" aria-hidden="true"></span></button>
+              <button class="choice" type="button" data-state="neutral" aria-label="Option 4"><span class="choice-label"></span><span class="choice-mark" aria-hidden="true"></span></button>
+          </div>
+          <p class="feedback" id="game-feedback" role="status" aria-live="polite"></p>
+          <div class="game-actions">
+            <button class="action primary" type="button" id="next-case" disabled>Next case</button>
+            <button class="action secondary" type="button" id="reset-game">Reset</button>
+          </div>
+          <p class="game-note">Fictional learning scenarios emphasizing ethical, evidence-based criminal justice decisions. This activity does not grant access and is not jurisdiction-specific legal guidance.</p>
+        </div>
+        <noscript><p>Enable JavaScript to play Justice Decision Lab.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">University of the Cordilleras · College of Criminal Justice Education</footer>
+  <script>
+    (() => {
+      'use strict';
+      const game = document.querySelector('#game');
+      const evidence = document.querySelector('#evidence-text');
+      const topic = document.querySelector('#case-topic');
+      const stageHeading = document.querySelector('#stage-heading');
+      const decisionSummary = document.querySelector('#decision-summary');
+      const roundOutput = document.querySelector('#round-output');
+      const scoreOutput = document.querySelector('#score-output');
+      const feedback = document.querySelector('#game-feedback');
+      const next = document.querySelector('#next-case');
+      const reset = document.querySelector('#reset-game');
+      const choiceGrid = document.querySelector('.choice-grid');
+      const choices = Array.from(document.querySelectorAll('.choice'));
+      if (!game || !evidence || !topic || !stageHeading || !decisionSummary || !roundOutput || !scoreOutput || !feedback || !next || !reset || !choiceGrid || choices.length !== 4) return;
+      game.hidden = false;
+      document.querySelectorAll('.brand-logo').forEach(logo => {
+        const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+        logo.addEventListener('error', hideIfMissing);
+        if (logo.complete) hideIfMissing();
+      });
+      // The first answer in each authored array is correct. Shuffle every displayed set.
+      // Scores have no connection to Datadrive access.
+      const cases = [{"topic": "Investigative reasoning", "scenario": "A low-resolution CCTV image resembles an employee suspected of theft. A confident witness identifies the employee, but a time record places them elsewhere. A supervisor requests an immediate identification.", "action": ["Preserve all records, assess their reliability, and pursue independent corroboration before reaching a conclusion.", "Treat the witness and footage as sufficient identification while checking the time record later.", "Disregard the witness because the time record appears objective, then close that line of inquiry.", "Ask the witness to review the footage repeatedly until the identification becomes more certain."], "reason": ["Conflicting evidence must be weighed and corroborated; confidence and apparent agreement do not establish identity.", "Two sources supporting a conclusion take priority over a single inconsistent source.", "Machine-generated records are inherently more reliable than human observations.", "Repeated exposure to the same information makes an identification more independent."], "why": "The footage, witness account, and time record may all have limitations. Independent corroboration helps prevent premature conclusions and confirmation bias."}, {"topic": "Crime analysis", "scenario": "Reported theft in District A increased 30% after online reporting was introduced. District B, which did not introduce the system, recorded no change. A manager proposes moving patrol resources to District A.", "action": ["Examine reporting uptake, comparable incident measures, population exposure, and other evidence of actual victimization before reallocating.", "Transfer patrols in proportion to the increase in recorded theft, then review in six months.", "Compare the raw number of arrests in both districts to determine which has more theft.", "Keep resources unchanged because the increase must be entirely due to easier reporting."], "reason": ["Recorded crime reflects both victimization and reporting practices; a measurement change can affect apparent trends.", "A percentage change in recorded incidents directly measures the change in actual crime.", "Arrest totals are a common denominator that removes differences in reporting.", "A new reporting process rules out a simultaneous change in underlying crime."], "why": "A reporting change can affect recorded totals without proving an equivalent change in actual victimization. Compare multiple measures before making a resource decision."}, {"topic": "Restorative justice", "scenario": "A proposed restorative meeting appears suitable, but the affected person says they feel pressured to participate and do not want a face-to-face meeting. The other participant is willing.", "action": ["Respect the refusal, explain available options without pressure, and consider appropriate alternative processes.", "Proceed with a shorter meeting so the affected person can benefit without spending too much time.", "Ask a trusted family member to persuade the affected person because the other participant has consented.", "Allow the meeting to go ahead in the affected person's absence and treat silence as consent."], "reason": ["Meaningful restorative participation requires informed, voluntary involvement and attention to the person's safety and needs.", "Restorative participation should be mandatory whenever an agreement might reduce case delays.", "Consent from one party outweighs reservations from the other when the proposed outcome is beneficial.", "A process is restorative if it produces a settlement, regardless of the way participation is obtained."], "why": "Restorative practices should not pressure an affected person into contact or agreement. Voluntary participation and safety matter independently of efficiency."}, {"topic": "Evidence accountability", "scenario": "During a routine case review, an evidence transfer entry is missing. Both staff members recall the transfer, but the original time cannot be established with certainty. They suggest completing the record as though it had been entered on time.", "action": ["Preserve the existing record, document the discrepancy and verified recollections as a dated correction, and refer it through the appropriate procedure.", "Insert the recalled time as an original contemporaneous entry because both staff agree.", "Replace the entire custody log with a clean version that includes all reconstructed details.", "Leave the discrepancy undocumented because the item is still in storage and appears intact."], "reason": ["A transparent audit trail distinguishes verified original records from later corrections and preserves accountability.", "An accurate-looking record is more important than distinguishing original entries from corrections.", "Agreement between two employees establishes the exact historical time regardless of uncertainty.", "Physical possession alone resolves documentation deficiencies in evidence accountability."], "why": "An honest later correction is distinguishable from a fabricated contemporaneous entry. Preserve the original, record what is known, and do not invent missing facts."}, {"topic": "Correctional administration", "scenario": "Two residents in a correctional facility give conflicting accounts of a minor disciplinary incident. There is no immediate threat, but a staff member recommends punishment based on an unverified report.", "action": ["Take proportionate safety measures if needed, document the competing accounts, and arrange an impartial review before deciding sanctions.", "Impose the recommended sanction immediately and use the review only to decide its duration.", "Resolve the case by assigning identical sanctions to both residents, since their accounts conflict.", "Dismiss the report without review because the two accounts cannot both be accurate."], "reason": ["Fairness requires a reliable factual basis, an opportunity to be heard, and a proportionate response.", "Equal punishment is equivalent to impartiality when responsibility is uncertain.", "Staff reports are automatically conclusive in disciplinary proceedings.", "Conflicting evidence prevents any fair administrative review from taking place."], "why": "Fair disciplinary decision-making requires assessing evidence and allowing relevant accounts to be considered, rather than punishing on assumptions."}, {"topic": "Community corrections", "scenario": "A person under community supervision misses one appointment. They provide evidence of a transport disruption, contact the officer promptly, and have otherwise complied. A colleague recommends automatic escalation.", "action": ["Verify the explanation, reassess any relevant risk, document the event, and apply a proportionate response consistent with supervision requirements.", "Escalate immediately because any missed appointment demonstrates increasing risk.", "Waive the appointment and remove it from the record because the reason appears credible.", "Increase all reporting requirements permanently to demonstrate that noncompliance is taken seriously."], "reason": ["Individualized, documented and proportionate responses distinguish practical barriers from emerging supervision concerns.", "Consistent supervision requires the same sanction for every missed appointment regardless of circumstances.", "A credible explanation makes documentation and assessment unnecessary.", "More restrictive conditions always improve compliance and public safety."], "why": "A proportionate response can maintain accountability while addressing practical barriers. Decisions should reflect the facts, applicable requirements, and verified risk."}, {"topic": "Witness assessment", "scenario": "Before a formal interview, a witness saw an image circulating online that named one possible suspect. The witness now reports greater confidence than in their first account.", "action": ["Document the exposure and original account, avoid suggestive questioning, and assess whether independent corroboration supports the identification.", "Use the newer confidence level as evidence that the witness's memory improved.", "Show the same image again so the witness can confirm that their confidence remains stable.", "Discard all other accounts and rely on the witness who is currently most confident."], "reason": ["Post-event information can influence memory and confidence, so later confidence is not necessarily independent evidence.", "Confidence measured later is more reliable than confidence recorded at the first account.", "Repeated confirmation of the same image eliminates the influence of prior exposure.", "Witnesses with the greatest expressed confidence are necessarily the most accurate."], "why": "Prior exposure can affect later recollection. Record the circumstances and consider the original statement and independent evidence rather than confidence alone."}, {"topic": "Community policing", "scenario": "Community members report that discretionary encounters appear uneven across neighborhoods. A raw count shows more encounters in one area, but the available records vary in completeness.", "action": ["Audit encounters using relevant exposure measures, documented reasons and outcomes; seek community input and review inconsistent practices.", "Conclude the difference is justified because deployment density is higher in that neighborhood.", "Require equal raw encounter totals across neighborhoods regardless of exposure or recorded reasons.", "Publish the raw totals as a complete measure of fairness before reviewing missing records."], "reason": ["Fairness assessment requires suitable comparisons, data quality, context, and examination of decision-making rather than raw totals alone.", "Higher patrol deployment automatically establishes that every encounter was justified.", "Equal raw totals prove fair policing even if exposure differs.", "Incomplete records cannot affect conclusions about discretionary practices."], "why": "A meaningful review accounts for exposure, reasons, outcomes, data quality and affected communities. Raw counts alone cannot establish fairness."}, {"topic": "Public communication", "scenario": "An unverified name is circulating online during an active investigation. Media outlets request confirmation, and the public-information officer is under pressure to provide immediate updates.", "action": ["Release verified information within authorized limits, avoid confirming unverified identities, and explain the status of the investigation without speculation.", "Confirm that the name is being investigated so the public can help assess the rumors.", "Release the unverified name with a disclaimer that the person may be innocent.", "Stop providing any verified public updates until all investigative work is complete."], "reason": ["Responsible communication balances public information needs, evidence integrity, privacy and the risk of prejudicing individuals.", "A disclaimer eliminates the harm from publishing an unverified identity.", "Public interest makes all investigative information suitable for immediate disclosure.", "No information should be released until the final disposition of every investigation."], "why": "Share verified and authorized information without amplifying unconfirmed allegations. Transparency can coexist with privacy and investigative integrity."}, {"topic": "Integrity and accountability", "scenario": "A supervisor asks an officer to handle a complaint involving the officer's close relative, arguing that the officer knows the people and can resolve it quickly.", "action": ["Disclose the possible conflict, preserve relevant information, and arrange review by an independent authorized person.", "Handle the complaint but ask a colleague to countersign the final outcome.", "Interview only witnesses unrelated to the relative and continue handling the matter personally.", "Delay reporting the relationship until after the complaint is resolved to avoid disrupting the process."], "reason": ["Impartiality includes managing actual and apparent conflicts before they influence decisions or public confidence.", "A conflict exists only if bias can be proven after a decision.", "A countersignature automatically neutralizes a personal relationship.", "Familiarity with the parties eliminates the need for independent review."], "why": "Early disclosure and independent review protect both the integrity of the process and public confidence without presuming misconduct."}, {"topic": "Case prioritization", "scenario": "A unit has a substantial backlog. One complaint involves a vulnerable complainant and a risk of continuing harm. Several lower-risk cases can be completed quickly and would improve the unit's closure statistics.", "action": ["Use transparent triage based on harm, urgency, vulnerability and evidentiary needs; document the order and review it as conditions change.", "Finish the quick cases first to raise productivity, then address the vulnerable complainant when capacity improves.", "Prioritize strictly by the date each complaint was filed, without considering changing risk.", "Allocate cases randomly to avoid the appearance of favoritism and keep the closure rate stable."], "reason": ["Accountable workload management considers substantive risk and urgency, not merely throughput or chronology.", "The highest closure rate is the most reliable measure of effective criminal justice service.", "Chronological order is fair only if no exceptions are allowed for urgent harm.", "Random assignment is sufficient to address unequal vulnerability and time-sensitive needs."], "why": "Transparent triage can preserve fairness while addressing time-sensitive risks. Output metrics should not substitute for substantive service priorities."}, {"topic": "Program evaluation", "scenario": "A crime-prevention campaign has been followed by a decline in recorded incidents. At the same time, a major reporting office was temporarily closed and seasonal visitor numbers declined.", "action": ["Compare preexisting trends, seasonal and reporting changes, implementation evidence, and a suitable comparison before attributing the decline to the campaign.", "Declare the campaign effective because it preceded the decline.", "Reject the campaign as ineffective because outside changes also occurred.", "Measure only the number of campaign materials distributed and treat that as proof of crime reduction."], "reason": ["Causal evaluation must consider alternative explanations and distinguish implementation outputs from outcomes.", "A change occurring after an intervention establishes that the intervention caused it.", "Any outside influence makes meaningful evaluation impossible.", "The volume of activities delivered is equivalent to the intended social outcome."], "why": "Temporal order is not sufficient proof of causation. Accounting for confounding factors and comparison evidence strengthens the evaluation."}, {"topic": "Investigative interviewing", "scenario": "A person of interest gives an account inconsistent with the investigator's initial theory. An investigator proposes ignoring the account because it would require additional inquiries and delay case completion.", "action": ["Record the account accurately and test it against independent evidence, including material that could support or weaken the original theory.", "Accept the initial theory unless the person can independently prove the alternative account.", "Retain only details from the account that are consistent with the investigator's existing evidence.", "Replace the original theory with the new account immediately to avoid possible bias."], "reason": ["Good investigative reasoning evaluates competing explanations and relevant disconfirming evidence without prematurely committing to either.", "Consistency with the initial theory determines whether information is relevant.", "Every contradictory statement should be accepted over an existing hypothesis.", "Efficient investigations can disregard inconvenient evidence when time is limited."], "why": "An alternative explanation deserves a fair test. Neither the existing theory nor the new account should be accepted without weighing reliable evidence."}];
+      const length = 8;
+      let deck = [], position = 0, points = 0, possible = 0, fullCases = 0;
+      let phase = 'decision', current = null, options = [], selectedDecision = '';
+
+      function shuffle(items) {
+        const result = items.slice();
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      }
+      function updateScore() {
+        roundOutput.textContent = Math.min(position + 1, length) + ' / ' + length;
+        scoreOutput.textContent = points + ' / ' + possible;
+      }
+      function setOptions(items) {
+        options = shuffle(items);
+        choices.forEach((button, i) => {
+          button.disabled = false;
+          button.dataset.state = 'neutral';
+          button.querySelector('.choice-label').textContent = options[i];
+          button.querySelector('.choice-mark').textContent = '';
+          button.setAttribute('aria-label', options[i]);
+        });
+      }
+      function loadCase() {
+        current = deck[position];
+        phase = 'decision';
+        selectedDecision = '';
+        choiceGrid.hidden = false;
+        decisionSummary.hidden = true;
+        topic.textContent = current.topic;
+        evidence.textContent = current.scenario;
+        stageHeading.textContent = '1 of 2 · Choose the best decision';
+        feedback.textContent = 'Select the most appropriate response for the circumstances.';
+        feedback.dataset.result = 'false';
+        next.textContent = 'Next case';
+        next.disabled = true;
+        setOptions(current.action);
+        updateScore();
+      }
+      function choose(index) {
+        if (phase === 'decision') {
+          selectedDecision = options[index];
+          phase = 'rationale';
+          stageHeading.textContent = '2 of 2 · Choose the strongest justification';
+          decisionSummary.textContent = 'Your decision: ' + selectedDecision;
+          decisionSummary.hidden = false;
+          setOptions(current.reason);
+          feedback.textContent = 'Your first choice is recorded. Choose the principle that best justifies an appropriate response.';
+          choices[0].focus();
+          return;
+        }
+        if (phase !== 'rationale') return;
+        const selectedReason = options[index];
+        const decisionCorrect = selectedDecision === current.action[0];
+        const reasonCorrect = selectedReason === current.reason[0];
+        points += Number(decisionCorrect) + Number(reasonCorrect);
+        possible += 2;
+        if (decisionCorrect && reasonCorrect) fullCases++;
+        phase = 'result';
+        choices.forEach((button, i) => {
+          button.disabled = true;
+          if (options[i] === current.reason[0]) {
+            button.dataset.state = 'correct';
+            button.querySelector('.choice-mark').textContent = '✓';
+            button.setAttribute('aria-label', options[i] + ', correct justification');
+          } else if (i === index) {
+            button.dataset.state = 'wrong';
+            button.querySelector('.choice-mark').textContent = '×';
+            button.setAttribute('aria-label', options[i] + ', incorrect justification');
+          }
+        });
+        stageHeading.textContent = 'Case review · ' + (Number(decisionCorrect) + Number(reasonCorrect)) + ' / 2 points';
+        feedback.textContent = 'Decision: ' + (decisionCorrect ? 'correct' : 'incorrect') +
+          '. Justification: ' + (reasonCorrect ? 'correct' : 'incorrect') +
+          '. Best decision: ' + current.action[0] + ' ' + current.why;
+        feedback.dataset.result = 'true';
+        next.textContent = position === length - 1 ? 'View score' : 'Next case';
+        next.disabled = false;
+        updateScore();
+        next.focus();
+      }
+      function start() {
+        deck = shuffle(cases).slice(0, length);
+        position = 0;
+        points = 0; possible = 0; fullCases = 0;
+        loadCase();
+      }
+      choices.forEach((button, i) => button.addEventListener('click', () => choose(i)));
+      next.addEventListener('click', () => {
+        if (phase === 'complete') { start(); choices[0].focus(); return; }
+        if (phase !== 'result') return;
+        if (position === length - 1) {
+          phase = 'complete';
+          choiceGrid.hidden = true;
+          decisionSummary.hidden = true;
+          topic.textContent = 'Final result';
+          evidence.textContent = 'You earned ' + points + ' of ' + (length * 2) + ' points and answered both decisions correctly in ' + fullCases + ' of ' + length + ' cases.';
+          stageHeading.textContent = 'Exercise complete';
+          feedback.textContent = 'Replay to practice a different set of complex criminal justice cases.';
+          next.textContent = 'Play again';
+          return;
+        }
+        position++;
+        loadCase();
+        choices[0].focus();
+      });
+      reset.addEventListener('click', () => { start(); choices[0].focus(); });
+      start();
+    })();
+  </script>
+
+</body>
+</html>

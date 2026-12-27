@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10392b">
+  <title>Classified — Restricted Access | UC-CCJE Datadrive</title>
+  <link rel="icon" type="image/png" href="../i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #0e2b20;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #86b797; outline-offset: 4px; }
+    .container { width: min(1260px, calc(100% - 72px)); margin-inline: auto; }
+    .site-header { background: var(--white); border-bottom: 3px solid #7da58a; }
+    .masthead { display: flex; justify-content: center; padding: 21px 0 23px; }
+    .brand { display: grid; grid-template-columns: 106px minmax(0, auto) 106px; gap: 24px; align-items: center; width: fit-content; max-width: 100%; }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university { display: block; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35; }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; line-height: 1.2; letter-spacing: -.028em; max-width: 760px; }
+
+    main { flex: 1; display: grid; place-items: center; padding: 44px 24px; background: radial-gradient(ellipse at 50% 0%, #285b40 0, #143b2a 43%, #0d281c 100%); }
+    .warning-card { max-width: 720px; width: 100%; overflow: hidden; background: var(--white); border: 1px solid #b8cbbd; border-radius: 16px; box-shadow: 0 19px 75px #05150c66; }
+    .warning-heading { padding: 27px 38px; background: var(--pine); border-bottom: 3px solid #7da58a; color: var(--white); }
+    .warning-label { color: #c9e0ce; font-weight: 650; letter-spacing: .13em; font-size: .73rem; text-transform: uppercase; margin-bottom: 7px; }
+    h1 { font-size: clamp(2rem, 5.8vw, 3.5rem); font-weight: 780; letter-spacing: .03em; line-height: 1.07; }
+    .subtitle { margin-top: 8px; font-size: 1.05rem; color: #d6e8d9; font-weight: 650; }
+    .warning-body { padding: 32px 38px 35px; }
+    .warning-body p { color: var(--ink); font-size: 1rem; line-height: 1.75; }
+    .warning-body p + p { margin-top: 14px; }
+    .warning-body .consequence { background: var(--mist); border-left: 4px solid var(--green); padding: 16px 18px; font-size: .94rem; border-radius: 0 7px 7px 0; }
+    .warning-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; min-height: 49px; border-radius: 7px; padding: 12px 22px; font-weight: 750; line-height: 1.2; font-size: .89rem; letter-spacing: .025em; cursor: pointer; transition: background 150ms ease, border-color 150ms ease; }
+    .action[hidden] { display: none; }
+    .continue { color: var(--white); background: var(--forest); }
+    .continue:not(:disabled):hover { background: var(--green); }
+    .continue:disabled { color: #e5eee6; background: #63816c; cursor: wait; }
+    .leave { color: var(--pine); background: var(--white); border-color: #b8cbbd; }
+    .leave:hover { border-color: var(--green); background: var(--mist); }
+    .status { color: var(--muted); font-size: .88rem; margin-top: 13px; min-height: 1.55em; }
+    .status[data-state="error"] { color: var(--pine); font-weight: 650; }
+    .notice-footer { margin-top: 15px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .78rem; line-height: 1.55; }
+    .no-script { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+    .site-footer { text-align: center; padding: 19px 18px; background: #0c291c; color: #c4d8c8; font-size: .79rem; }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 20px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      main { padding: 26px 14px; }
+      .warning-heading { padding: 24px 23px; }
+      .warning-body { padding: 23px; }
+      .warning-body p { font-size: .95rem; }
+      .warning-body .consequence { padding: 13px; }
+      .warning-actions { gap: 8px; }
+      .action { flex: 1 1 120px; padding: 12px 10px; font-size: .81rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="../i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="warning-card" aria-labelledby="warning-title">
+      <header class="warning-heading">
+        <p class="warning-label">Datadrive</p>
+        <h1 id="warning-title">CLASSIFIED</h1>
+        <p class="subtitle">Restricted Access — Authorized Personnel Only</p>
+      </header>
+      <div class="warning-body">
+        <p>
+          The section you are attempting to access contains restricted institutional materials.
+          <strong>Continue only if you have been authorized to access these materials.</strong>
+          If you are not authorized, leave this page immediately.
+        </p>
+        <p class="consequence">
+          Unauthorized access, reproduction, alteration, use, or disclosure may result in administrative or legal action,
+          subject to applicable laws and institutional policies.
+        </p>
+        <div class="warning-actions">
+          <button class="action continue" id="continue-button" type="button" hidden>CONTINUE <span aria-hidden="true">→</span></button>
+          <a class="action leave" href="https://ucdatadrive.github.io/">LEAVE PAGE</a>
+        </div>
+        <p class="status" id="access-status" role="status" aria-live="polite"></p>
+        <noscript><p class="no-script">JavaScript must be enabled to enter a passcode.</p></noscript>
+        <p class="notice-footer">
+          Access codes are used to locate the designated page. Access to protected documents remains subject to the applicable document-sharing permissions.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">University of the Cordilleras · College of Criminal Justice Education</footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const continueButton = document.querySelector('#continue-button');
+      const status = document.querySelector('#access-status');
+      if (!continueButton || !status) return;
+      continueButton.hidden = false;
+
+      document.querySelectorAll('.brand-logo').forEach(logo => {
+        const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+        logo.addEventListener('error', hideIfMissing);
+        if (logo.complete) hideIfMissing();
+      });
+
+      const directory = new URL('.', window.location.href);
+      const incorrectPage = new URL('reincorrect.html', directory);
+      const reserved = new Set(['rewarning', 'reincorrect']);
+      const validCode = /^[A-Za-z0-9_-]{1,80}$/;
+      let checking = false;
+
+      function report(message, error = false) {
+        status.textContent = message;
+        status.dataset.state = error ? 'error' : 'normal';
+      }
+
+      function incorrect() {
+        window.location.assign(incorrectPage.href);
+      }
+
+      async function exists(url) {
+        // GitHub Pages serves the matching filename or a 404 for an absent file.
+        // Only the requested candidate is probed; no passcodes are enumerated.
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 10000);
+        const options = {
+          cache: 'no-store',
+          credentials: 'same-origin',
+          mode: 'same-origin',
+          redirect: 'manual',
+          signal: controller.signal
+        };
+        try {
+          let response = await fetch(url, { ...options, method: 'HEAD' });
+          if (response.status === 405 || response.status === 501) {
+            response = await fetch(url, { ...options, method: 'GET' });
+          }
+          if (response.type === 'opaqueredirect' || response.redirected) return false;
+          if ([401, 403, 404, 410].includes(response.status)) return false;
+          if (!response.ok) throw new Error('Verification unavailable');
+          const contentType = response.headers.get('content-type');
+          return response.status === 200 && (!contentType || contentType.toLowerCase().includes('text/html'));
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+
+      continueButton.addEventListener('click', async () => {
+        if (checking) return;
+        const entry = window.prompt('Enter your authorized access passcode:');
+        if (entry === null) {
+          report('Access prompt cancelled.');
+          return;
+        }
+        // The passcode is the filename stem, not a credential verified by a server.
+        // Restrict the character set to prevent URL or directory traversal.
+        if (!validCode.test(entry) || reserved.has(entry.toLowerCase())) {
+          incorrect();
+          return;
+        }
+        if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
+          report('Open this page on the deployed website to verify access codes.', true);
+          return;
+        }
+
+        checking = true;
+        continueButton.disabled = true;
+        report('Checking access code…');
+        const filename = encodeURIComponent(entry) + '.html';
+        const candidate = new URL(filename, directory);
+        try {
+          if (await exists(candidate)) {
+            window.location.assign(candidate.href);
+          } else {
+            incorrect();
+          }
+        } catch (error) {
+          // Do not mislabel network failures or server errors as incorrect passcodes.
+          report('Unable to verify the access code. Check your connection and try again.', true);
+        } finally {
+          checking = false;
+          continueButton.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

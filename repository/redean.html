@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10392b">
+  <title>Dean's Office | UC-CCJE Datadrive</title>
+  <link rel="icon" type="image/png" href="../i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #0e2b20;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #86b797; outline-offset: 4px; }
+    .container { width: min(1260px, calc(100% - 72px)); margin-inline: auto; }
+    .site-header { background: var(--white); border-bottom: 3px solid #7da58a; }
+    .masthead { display: flex; justify-content: center; padding: 21px 0 23px; }
+    .brand { display: grid; grid-template-columns: 106px minmax(0, auto) 106px; gap: 24px; align-items: center; width: fit-content; max-width: 100%; }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university { display: block; color: var(--green); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35; }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; line-height: 1.2; letter-spacing: -.028em; max-width: 760px; }
+
+
+    body { background: var(--paper); }
+    main { flex: 1; }
+    .directory-header { background: linear-gradient(118deg, var(--pine), #225a41); color: var(--white); }
+    .directory-header-inner { padding: 38px 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .directory-context { color: #cde2d1; font-size: .82rem; font-weight: 700; margin-bottom: 6px; letter-spacing: .035em; }
+    .directory-title { color: var(--white); font-size: clamp(2.3rem, 4.6vw, 3.75rem); line-height: 1.1; font-weight: 760; letter-spacing: -.045em; }
+    .directory-description { color: #dbeae0; font-size: 1rem; margin-top: 9px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .header-link { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 11px 17px; border: 1px solid #90b29b; color: white; font-size: .86rem; font-weight: 700; border-radius: 7px; line-height: 1.25; transition: background 150ms ease; }
+    .header-link:hover { background: #ffffff14; }
+    .header-link.home { background: var(--white); color: var(--pine); border-color: var(--white); }
+    .header-link.home:hover { background: var(--sage); border-color: var(--sage); }
+    .folder-section { padding: 42px 0 54px; }
+    .section-heading { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 750; color: var(--pine); line-height: 1.2; margin: 0 0 22px; letter-spacing: -.025em; }
+    .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .folder { display: flex; flex-direction: column; justify-content: space-between; background: var(--white); border: 1px solid var(--border); border-radius: 14px; min-width: 0; min-height: 195px; padding: 25px 27px; box-shadow: 0 5px 17px #143e2510; transition: border-color 150ms ease, background 150ms ease, transform 150ms ease; }
+    .folder:hover { border-color: #9dbca4; background: #f9fcf9; transform: translateY(-2px); }
+    .folder:focus-visible { outline-offset: 3px; }
+    .folder-top { display: flex; align-items: start; gap: 17px; }
+    .folder-icon { position: relative; flex: 0 0 48px; width: 48px; height: 36px; margin-top: 9px; background: #d7e9da; border: 1px solid #95b99e; border-radius: 3px 6px 6px 6px; }
+    .folder-icon::before { content: ""; position: absolute; left: -1px; top: -8px; width: 21px; height: 9px; background: #d7e9da; border: 1px solid #95b99e; border-bottom: 0; border-radius: 4px 4px 0 0; }
+    .folder-icon::after { content: ""; position: absolute; inset: 9px -1px -1px; background: #a6c7ad; border: 1px solid #95b99e; border-radius: 3px 5px 6px 6px; }
+    .folder-copy { min-width: 0; }
+    .folder-title { color: var(--pine); font-size: clamp(1.24rem, 2.1vw, 1.48rem); font-weight: 750; line-height: 1.3; letter-spacing: -.02em; margin-bottom: 7px; }
+    .folder-description { color: var(--muted); font-size: .92rem; line-height: 1.64; }
+    .folder-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--green); font-weight: 750; font-size: .87rem; }
+    .folder-action .arrow { font-size: 1.2rem; line-height: 1; }
+    .access-note { margin: 24px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.6; max-width: 850px; }
+    .site-footer { text-align: center; padding: 23px 18px; background: var(--pine); color: #c4d8c8; font-size: .79rem; }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 20px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      .directory-header-inner { align-items: flex-start; flex-direction: column; padding: 30px 0 33px; gap: 20px; }
+      .folder-section { padding: 32px 0 41px; }
+      .folders { grid-template-columns: 1fr; gap: 13px; }
+      .folder { min-height: 0; padding: 22px; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      .directory-title { font-size: 2.4rem; }
+      .folder { padding: 20px; }
+      .folder-top { gap: 13px; }
+      .folder-icon { flex-basis: 40px; width: 40px; height: 31px; }
+      .header-link { padding: 10px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; transform: none !important; } }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="../i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="directory-header" aria-labelledby="directory-title">
+      <div class="container directory-header-inner">
+        <div>
+          <p class="directory-context">Datadrive · Dean's Office</p>
+          <h1 class="directory-title" id="directory-title">CCJE College Files</h1>
+          <p class="directory-description">College document repository</p>
+        </div>
+        <nav class="header-actions" aria-label="Datadrive navigation">
+          <a class="header-link" href="rewarning.html">Return to Datadrive</a>
+          <a class="header-link home" href="https://ucdatadrive.github.io/">Home</a>
+        </nav>
+      </div>
+    </section>
+    <section class="folder-section" aria-labelledby="folders-title">
+      <div class="container">
+        <h2 class="section-heading" id="folders-title">Folders</h2>
+        <div class="folders">
+          <a class="folder" href="https://drive.google.com/drive/folders/1QaaN2DgTL9eOuosH2oBNQZTxt8QCPWTt?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <div class="folder-top">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <div class="folder-copy">
+                <h3 class="folder-title">Archives</h3>
+                <p class="folder-description">Documentation and reports, instructions, KRAs, school calendar, and syllabi.</p>
+              </div>
+            </div>
+            <span class="folder-action">Open in Google Drive <span class="arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a class="folder" href="https://drive.google.com/drive/folders/11_vP7rLr_HNes-7sLdp4-e7zYTmYck6x?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <div class="folder-top">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <div class="folder-copy">
+                <h3 class="folder-title">End Term</h3>
+                <p class="folder-description">End-term submissions and records arranged by academic year and term.</p>
+              </div>
+            </div>
+            <span class="folder-action">Open in Google Drive <span class="arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a class="folder" href="https://drive.google.com/drive/folders/1mHRpjYwnog21fD_4YSDpfH_lvyTJKWRA?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <div class="folder-top">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <div class="folder-copy">
+                <h3 class="folder-title">Forms and Templates</h3>
+                <p class="folder-description">College logos and portfolio templates.</p>
+              </div>
+            </div>
+            <span class="folder-action">Open in Google Drive <span class="arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a class="folder" href="https://drive.google.com/drive/folders/1tDTtFVPiD9yazl_7H6-GkVeMcEGi58e4?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <div class="folder-top">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <div class="folder-copy">
+                <h3 class="folder-title">Project</h3>
+                <p class="folder-description">External evaluation and learning management system project files.</p>
+              </div>
+            </div>
+            <span class="folder-action">Open in Google Drive <span class="arrow" aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <p class="access-note">Folders open in a new tab. Sign in with an authorized Google account; access to documents is controlled by their Google Drive sharing permissions.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">University of the Cordilleras · College of Criminal Justice Education</footer>
+  <script>
+    document.querySelectorAll('.brand-logo').forEach(logo => {
+      const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+      logo.addEventListener('error', hideIfMissing);
+      if (logo.complete) hideIfMissing();
+    });
+  </script>
+</body>
+</html>
