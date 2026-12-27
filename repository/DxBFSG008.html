@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dx Forensics</title>
+<style>
+:root {
+    color-scheme: dark;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: #020503;
+    color: #adffbd;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background:
+        radial-gradient(ellipse at center, #0a2a19a0 0%, transparent 61%),
+        #010604;
+}
+/* Static technical grid: no full-screen canvas or animated filters. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, #2cff9511 1px, transparent 1px),
+        linear-gradient(#2cff9511 1px, transparent 1px),
+        radial-gradient(ellipse, transparent 33%, #010604 100%);
+    background-size: 42px 42px, 42px 42px, 100% 100%;
+    opacity: .55;
+}
+.ambient {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(23vw, 265px);
+    overflow: hidden;
+    pointer-events: none;
+    color: #46db8d;
+    opacity: .36;
+    mask-image: linear-gradient(0deg, transparent, black 20%, black 80%, transparent);
+}
+.ambient-left { left: 1.5vw; }
+.ambient-right { right: 1.5vw; }
+.ambient pre {
+    margin: 0;
+    font: 11px/1.9 ui-monospace, Consolas, monospace;
+    letter-spacing: .47em;
+    white-space: pre;
+    animation: stream 47s linear infinite;
+}
+.ambient-right pre { animation-direction: reverse; animation-duration: 61s; }
+@keyframes stream {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+}
+main { position: relative; display: grid; justify-items: center; gap: 18px; width: 100%; }
+.terminal-frame {
+    position: relative;
+    padding: 10px;
+    border: 1px solid #23834c62;
+    background: #031009a6;
+    box-shadow: 0 0 40px #0bd86115;
+}
+.terminal-frame::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: 5;
+    pointer-events: none;
+    background:
+        linear-gradient(#62ffad,#62ffad) top left / 21px 2px,
+        linear-gradient(#62ffad,#62ffad) top left / 2px 21px,
+        linear-gradient(#62ffad,#62ffad) top right / 21px 2px,
+        linear-gradient(#62ffad,#62ffad) top right / 2px 21px,
+        linear-gradient(#62ffad,#62ffad) bottom left / 21px 2px,
+        linear-gradient(#62ffad,#62ffad) bottom left / 2px 21px,
+        linear-gradient(#62ffad,#62ffad) bottom right / 21px 2px,
+        linear-gradient(#62ffad,#62ffad) bottom right / 2px 21px;
+    background-repeat: no-repeat;
+}
+.terminal-frame::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    transform: translateX(-50%);
+    width: 42%;
+    height: 3px;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, #39dd92 0 6px, transparent 6px 10px);
+    opacity: .5;
+}
+.image-container {
+    position: relative;
+    isolation: isolate;
+    --photo-size: min(52vw, 60vh);
+    width: var(--photo-size);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #246738;
+    border-radius: 0;
+    background: #07120a;
+    box-shadow: 0 0 32px #14e84d17;
+}
+/* Permanent veil: the central portion of the photograph is never exposed,
+   even before JavaScript starts, between cycles, or with motion disabled. */
+.image-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    aspect-ratio: 1;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, #02060350 0%, #020904a6 23%,
+            #020904 37%, #020904 63%, #020904a6 77%, #02060350 100%),
+        url('i_dxg008.png') center / cover no-repeat;
+}
+.image-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid #74ff9720;
+    background: repeating-linear-gradient(0deg, #00000016 0 1px, transparent 1px 4px);
+}
+#matrix {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+/* Narrow CRT-style scanning beam, moved only with transform. */
+.scan-beam {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 88%, #13ed6710 98%, #81ffd36b 99%, transparent 100%);
+    animation: sweep 7.5s linear infinite;
+}
+@keyframes sweep {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(1%); }
+}
+.text-stage { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.stanza {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    padding: 18px 12px;
+    text-align: center;
+    background: linear-gradient(90deg, transparent, #020904e8 15%, #020904e8 85%, transparent);
+    opacity: 0;
+    animation: transmit 32s linear infinite;
+    animation-delay: calc(var(--index) * 8s);
+}
+.stanza p {
+    margin: .4em 0;
+    font-size: clamp(.73rem, 1.28vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: .015em;
+    color: #d8ffe5;
+    text-shadow: 0 0 6px #29f58ba0;
+}
+@keyframes transmit {
+    0% { opacity: 0; transform: translateY(-35%); }
+    3% { opacity: 1; transform: translateY(-50%); }
+    19% { opacity: 1; transform: translateY(-68%); }
+    25%, 100% { opacity: 0; transform: translateY(-110%); }
+}
+.paused .stanza, .paused .scan-beam, .paused .ambient pre { animation-play-state: paused; }
+button {
+    color: #8cbe98;
+    background: #03120b;
+    border: 1px solid #275f3d;
+    border-radius: 3px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+button:hover, button:focus-visible { color: #ccffd6; border-color: #6aff92; }
+button:focus-visible { outline: 2px solid #6aff92; outline-offset: 3px; }
+@media (max-width: 850px) { .ambient { display: none; } }
+@media (max-width: 700px) {
+    .terminal-frame { padding: 6px; }
+    .image-container { --photo-size: min(82vw, 64vh, calc(100vw - 52px)); }
+    .stanza p { font-size: clamp(.72rem, 2.7vw, 1rem); }
+    .stanza { padding-inline: 9px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    .terminal-frame { padding: 5px; }
+    main { gap: 10px; }
+    body { padding-block: 12px; }
+    .image-container { --photo-size: min(82vw, 72vh, calc(100vw - 50px)); }
+    .stanza p { font-size: clamp(.64rem, 2.6vh, 1rem); margin: .25em 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #matrix, .scan-beam, .ambient, .image-container::after, #pause { display: none; }
+    .image-container { aspect-ratio: auto; overflow: hidden; padding-top: var(--photo-size); }
+    .text-stage { position: relative; background: #07120a; }
+    .stanza { position: relative; top: auto; animation: none; opacity: 1; background: none; padding: 10px 9px; }
+}
+</style>
+</head>
+<body>
+<div class="ambient ambient-left" aria-hidden="true"><pre></pre></div>
+<div class="ambient ambient-right" aria-hidden="true"><pre></pre></div>
+<main>
+    <div class="terminal-frame">
+        <div class="image-container">
+            <canvas id="matrix" aria-hidden="true"></canvas>
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="text-stage">
+                <div class="stanza" style="--index:0">
+                    <p>You’ve walked the path, the way was long,</p>
+                    <p>But now the light proves you were strong.</p>
+                    <p>Through doubt and night, you still held true,</p>
+                    <p>And every step has carried you.</p>
+                </div>
+                <div class="stanza" style="--index:1">
+                    <p>The signs ahead no longer hide,</p>
+                    <p>They gently turn you to the right.</p>
+                    <p>The direction clears, the course is true,</p>
+                    <p>And dawn now breaks in front of you.</p>
+                </div>
+                <div class="stanza" style="--index:2">
+                    <p>So do not yield, nor lose your pace,</p>
+                    <p>You’re nearing now that destined place.</p>
+                    <p>What once was distant, faint, and far</p>
+                    <p>Now glows ahead—your guiding star.</p>
+                </div>
+                <div class="stanza" style="--index:3">
+                    <p>Trust still the road beneath your feet,</p>
+                    <p>Its winding end is near, complete.</p>
+                    <p>The dream you chased through all this way</p>
+                    <p>Now waits for you just steps away.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button id="pause" type="button" hidden aria-label="Pause animation">Pause</button>
+</main>
+<script>
+(() => {
+    'use strict';
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    const button = document.getElementById('pause');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!ctx) return;
+    button.hidden = false;
+
+    // Two decorative, seamless data streams; generated only once.
+    document.querySelectorAll('.ambient pre').forEach(stream => {
+        const chars = '0123456789ABCDEF01';
+        const block = Array.from({ length: 72 }, () =>
+            Array.from({ length: 14 }, () =>
+                chars[Math.floor(Math.random() * chars.length)]).join(' ')
+        ).join('\n') + '\n';
+        stream.textContent = block + block;
+    });
+
+    const glyphs = '0123456789ABCDEF<>/+-=アイウエオカキクケコ';
+    const FRAME_MS = 1000 / 24;
+    const PERIOD = 8000;
+    const randomGlyph = () => glyphs[Math.floor(Math.random() * glyphs.length)];
+    let columns = [], width = 0, height = 0, step = 15, elapsed = 0;
+    let frameID = 0, last = 0, lastDraw = 0, paused = false;
+
+    function resize() {
+        if (reduce.matches) return;
+        const bounds = canvas.getBoundingClientRect();
+        width = Math.round(bounds.width);
+        height = Math.round(bounds.height);
+        const ratio = Math.min(devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        step = Math.max(12, Math.round(width / 30));
+        ctx.font = step + 'px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const rows = Math.ceil(height / (2 * step)) + 2;
+        columns = Array.from({ length: Math.ceil(width / step) }, () => ({
+            delay: Math.random() * 540,
+            speed: .8 + Math.random() * .45,
+            glyphs: Array.from({ length: rows * 2 }, randomGlyph)
+        }));
+        draw();
+    }
+
+    function draw() {
+        if (!width || !height || reduce.matches) return;
+        const phase = elapsed % PERIOD;
+        const fade = phase > 6800 ? Math.max(.72, (PERIOD - phase) / 1200) : 1;
+        const center = height / 2;
+        const maxRows = Math.ceil(center / step) + 1;
+        const minRows = Math.max(1, Math.ceil(center * .32 / step));
+        ctx.clearRect(0, 0, width, height);
+
+        columns.forEach((column, i) => {
+            const reach = Math.min(maxRows, Math.max(minRows,
+                ((phase - column.delay) / 2700) * maxRows * column.speed));
+            const x = i * step + step / 2;
+            const length = Math.min(center, reach * step);
+
+            // Code expands from the middle in both vertical directions.
+            ctx.fillStyle = 'rgba(0, 10, 3,' + (.91 * fade) + ')';
+            ctx.fillRect(i * step, center - length, step, length * 2);
+
+            const shift = Math.floor(phase * column.speed / 120) % maxRows;
+            for (let dir = -1; dir <= 1; dir += 2) {
+                for (let row = 0; row < Math.ceil(reach); row++) {
+                    const y = center + dir * (row + .5) * step;
+                    if (y < 0 || y > height) continue;
+                    const index = (row - shift + maxRows) % maxRows + (dir === 1 ? maxRows : 0);
+                    if (Math.random() < .055) column.glyphs[index] = randomGlyph();
+                    const head = reach - row < 1.5;
+                    const accent = (row + i * 3) % 17 === 0;
+                    ctx.fillStyle = head ? '#d6ffdb' : accent ? '#4debb9' : '#36e66e';
+                    ctx.globalAlpha = (head ? 1 : .34 + .38 * ((row + i) % 4) / 3) * fade;
+                    ctx.fillText(column.glyphs[index], x, y);
+                }
+            }
+            ctx.globalAlpha = 1;
+        });
+    }
+
+    function tick(now) {
+        frameID = 0;
+        if (paused || document.hidden || reduce.matches) return;
+        if (!last) last = now;
+        elapsed += Math.min(now - last, 100);
+        last = now;
+        if (now - lastDraw >= FRAME_MS) {
+            draw();
+            lastDraw = now;
+        }
+        frameID = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+        const stop = paused || document.hidden || reduce.matches;
+        document.body.classList.toggle('paused', stop);
+        if (frameID) cancelAnimationFrame(frameID);
+        frameID = 0;
+        last = 0;
+        if (!stop) frameID = requestAnimationFrame(tick);
+    }
+
+    button.addEventListener('click', () => {
+        paused = !paused;
+        button.textContent = paused ? 'Resume' : 'Pause';
+        button.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+        sync();
+    });
+
+    new ResizeObserver(resize).observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', () => { elapsed = 0; resize(); sync(); });
+    resize();
+    sync();
+})();
+</script>
+</body>
+</html>
