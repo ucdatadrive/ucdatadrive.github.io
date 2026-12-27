@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This UC-CCJE page is under construction. While it is being prepared, try the interactive Trace Recall observation challenge.">
+  <meta name="theme-color" content="#10392b">
+  <title>Under Construction | UC College of Criminal Justice Education</title>
+  <link rel="icon" type="image/png" href="/i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      --max: 1260px;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.028em; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); color: var(--pine); font-weight: 720; }
+    :focus-visible { outline: 3px solid #8abc9b; outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 72px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; z-index: 100; left: 16px; top: -100px;
+      padding: 12px 18px; background: var(--white); color: var(--pine);
+      border: 2px solid var(--green); border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Two actual institutional marks framing a centered masthead. */
+    .site-header { background: var(--white); }
+    .masthead { display: flex; justify-content: center; padding: 23px 0 25px; }
+    .brand {
+      display: grid; grid-template-columns: 106px minmax(0, auto) 106px;
+      gap: 24px; align-items: center; width: fit-content; max-width: 100%;
+    }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university {
+      display: block; color: var(--green); font-size: .82rem; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35;
+    }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; max-width: 760px; }
+    .nav-bar { background: var(--pine); color: var(--white); border-bottom: 3px solid #7da58a; }
+    .nav-container { display: flex; align-items: center; justify-content: center; }
+    .site-nav { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1.5vw, 26px); width: 100%; }
+    .site-nav a {
+      color: #e6efe8; font-weight: 650; font-size: .91rem; white-space: nowrap;
+      min-height: 56px; display: inline-flex; justify-content: center; align-items: center;
+      padding: 12px 13px; position: relative;
+    }
+    .site-nav a:hover { color: var(--white); background: #ffffff0e; }
+    .site-nav a[aria-current="page"]::after {
+      content: ""; position: absolute; height: 3px;
+      left: 13px; right: 13px; bottom: 0; background: #bcd7c1;
+    }
+    .site-nav .nav-drive {
+      min-height: 38px; margin: 8px 0 8px 8px; border-radius: 7px;
+      padding: 8px 15px; background: #e1eee4; color: var(--pine); gap: 10px;
+    }
+    .site-nav .nav-drive:hover { background: var(--white); color: var(--pine); }
+    .arrow { font-size: 1.15em; line-height: 1; }
+    .menu-toggle {
+      display: none; align-items: center; gap: 10px; color: var(--white);
+      background: transparent; border: 0; padding: 14px 0; font-weight: 650;
+      cursor: pointer;
+    }
+    .menu-toggle[hidden] { display: none; }
+    .menu-toggle span { display: inline-block; position: relative; width: 16px; height: 12px; border-top: 2px solid; border-bottom: 2px solid; }
+    .menu-toggle span::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid; }
+
+
+
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex-grow: 1; }
+    .construction { padding: 48px 0 56px; background: var(--paper); }
+    .construction-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 20px; align-items: stretch; }
+    .notice {
+      position: relative; overflow: hidden; padding: clamp(28px, 4.5vw, 59px);
+      background: linear-gradient(150deg, var(--pine), #21583f); color: var(--white);
+      border-radius: 17px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .notice::after {
+      content: ""; position: absolute; pointer-events: none; width: 320px; height: 320px;
+      bottom: -185px; right: -130px; border: 1px solid #d3ebd32b;
+      border-radius: 50%; box-shadow: 0 0 0 35px #d3ebd30a, 0 0 0 75px #d3ebd30a;
+    }
+    .notice > * { position: relative; z-index: 1; }
+    .page-title { color: #d3e8d8; font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; letter-spacing: .015em; }
+    .notice-title { color: var(--white); font-size: clamp(2.6rem, 4.9vw, 4.3rem); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 22px; }
+    .notice-description { color: #e0ede3; font-size: 1.03rem; line-height: 1.75; max-width: 450px; margin: 0; }
+    .game-card { background: var(--white); padding: clamp(25px, 3.6vw, 45px); border: 1px solid var(--border); border-radius: 17px; box-shadow: 0 8px 30px #123c2510; min-width: 0; }
+    .game-heading { font-size: clamp(1.65rem, 2.7vw, 2.2rem); margin-bottom: 8px; color: var(--pine); }
+    .game-description { color: var(--muted); font-size: .95rem; line-height: 1.65; margin-bottom: 22px; }
+    .game-content { display: none; }
+    .js .game-content { display: block; }
+    .game-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .game-stat { flex: 1 1 90px; min-width: 0; padding: 10px 13px; border-radius: 8px; background: var(--mist); }
+    .stat-label { display: block; color: var(--muted); font-size: .75rem; font-weight: 650; line-height: 1.4; }
+    .stat-value { display: block; color: var(--pine); font-size: 1.24rem; font-weight: 750; line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .trace-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .tile {
+      display: flex; justify-content: space-between; align-items: center; min-width: 0;
+      aspect-ratio: 1.6; min-height: 48px; padding: 12px;
+      border-radius: 8px; border: 1px solid #cbdacd; background: #f4f7f3;
+      color: #385745; font-size: .93rem; font-weight: 680; cursor: pointer;
+      transition: background 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .tile:disabled { cursor: default; opacity: 1; }
+    .tile:not(:disabled):hover { border-color: var(--green); background: #e6efe7; }
+    .tile-mark { font-size: 1.18rem; font-weight: 750; line-height: 1; }
+    .tile[data-state="marked"], .tile[data-state="correct"] { background: var(--green); border-color: var(--green); color: white; }
+    .tile[data-state="selected"], .tile[data-state="selected"]:hover { background: #cfe5d3; border: 2px solid var(--green); color: var(--pine); padding: 11px; }
+    .tile[data-state="missed"] { border: 2px dashed var(--green); background: #eef5ee; color: var(--green); padding: 11px; }
+    .tile[data-state="wrong"] { color: #35483b; border: 2px solid #85978a; background: #dce3dc; padding: 11px; }
+    .game-feedback { color: var(--muted); font-size: .87rem; line-height: 1.5; margin: 17px 0 15px; min-height: 2.65em; }
+    .game-feedback[data-phase="result"] { font-weight: 700; color: var(--pine); }
+    .game-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .game-button { border: 1px solid transparent; background: var(--forest); color: white; font: inherit; font-size: .89rem; font-weight: 700; min-height: 44px; padding: 10px 17px; border-radius: 8px; cursor: pointer; }
+    .game-button:not(:disabled):hover { background: var(--green); }
+    .game-button:disabled { background: #dce7de; color: #687a6d; cursor: not-allowed; }
+    .reset-button { background: var(--white); color: var(--green); border: 1px solid #bdcebf; }
+    .reset-button:not(:disabled):hover { color: var(--pine); background: var(--mist); }
+    .reset-button:disabled { background: #f5f8f5; color: #819184; border-color: var(--border); }
+    .no-script { border: 1px solid var(--border); padding: 14px; background: var(--mist); color: var(--muted); font-size: .88rem; border-radius: 8px; }
+    .site-footer { padding: 34px 0; background: var(--pine); color: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-name { font-size: 1.05rem; font-weight: 720; line-height: 1.45; margin-bottom: 4px; }
+    .footer-university, .footer-location { color: #bfd4c5; font-size: .88rem; }
+    @media (max-width: 1060px) {
+      .container { width: calc(100% - 48px); }
+      .brand { grid-template-columns: 90px minmax(0, auto) 90px; gap: 16px; }
+      .brand-logo { width: 66px; height: 77px; }
+      .brand-logo.ccje { width: 81px; height: 77px; }
+      .site-nav a { padding-inline: 9px; font-size: .85rem; }
+      .site-nav a[aria-current="page"]::after { left: 9px; right: 9px; }
+      .notice { padding: 33px; }
+      .game-card { padding: 26px; }
+      .tile { padding: 10px; }
+      .tile[data-state="selected"], .tile[data-state="missed"], .tile[data-state="wrong"] { padding: 9px; }
+    }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 21px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      .nav-container { display: block; }
+      .menu-toggle { display: flex; }
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 0 0 12px; }
+      .site-nav a { min-height: 44px; justify-content: flex-start; padding: 10px 12px; white-space: normal; border-radius: 6px; }
+      .site-nav a[aria-current="page"] { background: #ffffff14; }
+      .site-nav a[aria-current="page"]::after { content: none; }
+      .site-nav .nav-drive { margin: 0; justify-content: space-between; min-height: 44px; }
+      .js .site-nav[data-open="false"] { display: none; }
+      .construction { padding: 20px 0 35px; }
+      .construction-grid { grid-template-columns: 1fr; gap: 14px; }
+      .notice { padding: 31px 28px; }
+      .notice-title { font-size: clamp(2.3rem, 7vw, 3.4rem); margin-bottom: 15px; }
+      .game-card { padding: 27px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      .notice, .game-card { padding: 23px 19px; border-radius: 13px; }
+      .trace-grid { gap: 6px; }
+      .tile { min-height: 49px; padding: 7px; font-size: .83rem; }
+      .tile[data-state="selected"], .tile[data-state="missed"], .tile[data-state="wrong"] { padding: 6px; }
+      .tile-mark { font-size: 1rem; }
+      .game-stat { padding: 9px 10px; flex-basis: 70px; }
+      .stat-value { font-size: 1.1rem; }
+      .stat-label { font-size: .72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="/i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="/i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="container nav-container">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span>Navigation</button>
+        <nav class="site-nav" id="site-nav" data-open="false" aria-label="Main navigation">
+          <a href="https://ucdatadrive.github.io/">Home</a>
+          <a href="https://ucdatadrive.github.io/#vmo" aria-label="About / VMO: Vision, Mission and Objectives">About / VMO</a>
+          <a href="/content/coacademicprogram.html">Academics</a>
+          <a href="/content/cofacultystaff.html">Faculty &amp; Staff</a>
+          <a href="/content/coresource.html">Resource Hub</a>
+          <a class="nav-drive" href="/repository/rewarning.html">Datadrive <span class="arrow" aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="construction" aria-labelledby="page-heading">
+      <div class="container construction-grid">
+        <div class="notice">
+          <h1 class="notice-title" id="page-heading">Under construction.</h1>
+          <p class="notice-description">This page is currently being developed. In the meantime, explore the other college pages or try the observation challenge.</p>
+        </div>
+        <section class="game-card" aria-labelledby="game-heading">
+          <h2 class="game-heading" id="game-heading">Trace Recall</h2>
+          <p class="game-description">An observation and memory challenge. Study the marked evidence positions, hide the pattern, then identify the same positions.</p>
+          <div class="game-content">
+            <div class="game-stats">
+              <div class="game-stat"><span class="stat-label">Round</span><span class="stat-value" id="round-output">1</span></div>
+              <div class="game-stat"><span class="stat-label">Perfect rounds</span><span class="stat-value" id="score-output">0</span></div>
+              <div class="game-stat"><span class="stat-label">Positions</span><span class="stat-value" id="target-output">4</span></div>
+            </div>
+            <div class="trace-grid" role="group" aria-label="Evidence positions, four rows of four cells">
+              <button type="button" class="tile" data-index="0" data-state="neutral" aria-label="Position 1" aria-pressed="false" disabled><span class="tile-index">01</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="1" data-state="neutral" aria-label="Position 2" aria-pressed="false" disabled><span class="tile-index">02</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="2" data-state="neutral" aria-label="Position 3" aria-pressed="false" disabled><span class="tile-index">03</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="3" data-state="neutral" aria-label="Position 4" aria-pressed="false" disabled><span class="tile-index">04</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="4" data-state="neutral" aria-label="Position 5" aria-pressed="false" disabled><span class="tile-index">05</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="5" data-state="neutral" aria-label="Position 6" aria-pressed="false" disabled><span class="tile-index">06</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="6" data-state="neutral" aria-label="Position 7" aria-pressed="false" disabled><span class="tile-index">07</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="7" data-state="neutral" aria-label="Position 8" aria-pressed="false" disabled><span class="tile-index">08</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="8" data-state="neutral" aria-label="Position 9" aria-pressed="false" disabled><span class="tile-index">09</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="9" data-state="neutral" aria-label="Position 10" aria-pressed="false" disabled><span class="tile-index">10</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="10" data-state="neutral" aria-label="Position 11" aria-pressed="false" disabled><span class="tile-index">11</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="11" data-state="neutral" aria-label="Position 12" aria-pressed="false" disabled><span class="tile-index">12</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="12" data-state="neutral" aria-label="Position 13" aria-pressed="false" disabled><span class="tile-index">13</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="13" data-state="neutral" aria-label="Position 14" aria-pressed="false" disabled><span class="tile-index">14</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="14" data-state="neutral" aria-label="Position 15" aria-pressed="false" disabled><span class="tile-index">15</span><span class="tile-mark" aria-hidden="true"></span></button>
+              <button type="button" class="tile" data-index="15" data-state="neutral" aria-label="Position 16" aria-pressed="false" disabled><span class="tile-index">16</span><span class="tile-mark" aria-hidden="true"></span></button>
+            </div>
+            <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">Start a round to reveal a new pattern.</p>
+            <div class="game-actions">
+              <button class="game-button" type="button" id="game-action">Start round</button>
+              <button class="game-button reset-button" type="button" id="game-reset" disabled>Reset</button>
+            </div>
+          </div>
+          <noscript><p class="no-script">Enable JavaScript to play Trace Recall. You can still use the website navigation above.</p></noscript>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">College of Criminal Justice Education</p>
+        <p class="footer-university">University of the Cordilleras</p>
+      </div>
+      <p class="footer-location">Baguio City, Philippines</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#site-nav');
+      if (!button || !nav) return;
+      document.documentElement.classList.add('js');
+      button.hidden = false;
+      const setMenu = (open) => {
+        button.setAttribute('aria-expanded', String(open));
+        nav.dataset.open = String(open);
+      };
+      button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      // Keep the institutional text visible during initial deployment if an asset is missing.
+      document.querySelectorAll('.brand-logo').forEach((logo) => {
+        const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+        logo.addEventListener('error', hideIfMissing);
+        if (logo.complete) hideIfMissing();
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const action = document.querySelector('#game-action');
+      const reset = document.querySelector('#game-reset');
+      const feedback = document.querySelector('#game-feedback');
+      const roundOutput = document.querySelector('#round-output');
+      const scoreOutput = document.querySelector('#score-output');
+      const targetOutput = document.querySelector('#target-output');
+      if (tiles.length !== 16 || !action || !reset || !feedback || !roundOutput || !scoreOutput || !targetOutput) return;
+
+      let phase = 'idle';
+      let round = 1;
+      let score = 0;
+      let targets = new Set();
+      let picks = new Set();
+      const required = () => Math.min(4 + Math.floor((round - 1) / 2), 8);
+
+      function randomTargets(count) {
+        const pool = tiles.map((_, index) => index);
+        // Fisher-Yates shuffle: each group of positions has equal probability.
+        for (let index = pool.length - 1; index > 0; index--) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [pool[index], pool[other]] = [pool[other], pool[index]];
+        }
+        return new Set(pool.slice(0, count));
+      }
+
+      function setFeedback(message) {
+        feedback.textContent = message;
+        feedback.dataset.phase = phase;
+      }
+
+      function render() {
+        roundOutput.textContent = String(round);
+        scoreOutput.textContent = String(score);
+        targetOutput.textContent = phase === 'recall' || phase === 'result'
+          ? picks.size + ' / ' + required() : String(required());
+        tiles.forEach((tile, index) => {
+          let state = 'neutral';
+          let mark = '';
+          let label = 'Position ' + (index + 1);
+          const chosen = picks.has(index), target = targets.has(index);
+          if (phase === 'study' && target) {
+            state = 'marked'; mark = '●'; label += ', marked';
+          } else if (phase === 'recall' && chosen) {
+            state = 'selected'; mark = '●'; label += ', selected';
+          } else if (phase === 'result') {
+            if (target && chosen) { state = 'correct'; mark = '✓'; label += ', correct'; }
+            else if (target) { state = 'missed'; mark = '!'; label += ', missed'; }
+            else if (chosen) { state = 'wrong'; mark = '×'; label += ', incorrect'; }
+          }
+          tile.dataset.state = state;
+          tile.querySelector('.tile-mark').textContent = mark;
+          tile.setAttribute('aria-label', label);
+          tile.setAttribute('aria-pressed', String(chosen && (phase === 'recall' || phase === 'result')));
+          tile.disabled = phase !== 'recall';
+        });
+        action.disabled = phase === 'recall' && picks.size !== required();
+        reset.disabled = phase === 'idle';
+        action.textContent =
+          phase === 'idle' ? 'Start round' :
+          phase === 'study' ? 'Hide pattern' :
+          phase === 'recall' ? 'Check answer' : 'Next round';
+      }
+
+      function startRound() {
+        picks.clear();
+        targets = randomTargets(required());
+        phase = 'study';
+        render();
+        setFeedback('Study the ' + required() + ' marked positions, then hide the pattern when ready.');
+      }
+
+      function startRecall() {
+        phase = 'recall';
+        render();
+        setFeedback('Select exactly ' + required() + ' positions that were marked. Select a cell again to undo it.');
+        tiles[0].focus();
+      }
+
+      function checkAnswer() {
+        if (picks.size !== required()) return;
+        const matched = Array.from(picks).filter(position => targets.has(position)).length;
+        if (matched === targets.size) score++;
+        phase = 'result';
+        render();
+        if (matched === targets.size) {
+          setFeedback('Perfect recall! You identified all ' + matched + ' evidence positions.');
+        } else {
+          setFeedback('You matched ' + matched + ' of ' + targets.size + ' positions. Review the correct and missed cells.');
+        }
+      }
+
+      action.addEventListener('click', () => {
+        if (phase === 'idle') startRound();
+        else if (phase === 'study') startRecall();
+        else if (phase === 'recall') checkAnswer();
+        else if (phase === 'result') { round++; startRound(); }
+      });
+
+      reset.addEventListener('click', () => {
+        phase = 'idle'; round = 1; score = 0; targets.clear(); picks.clear();
+        render();
+        setFeedback('Start a round to reveal a new pattern.');
+        action.focus();
+      });
+
+      tiles.forEach((tile, index) => {
+        tile.addEventListener('click', () => {
+          if (phase !== 'recall') return;
+          if (picks.has(index)) picks.delete(index);
+          else if (picks.size < required()) picks.add(index);
+          else {
+            setFeedback('You have selected ' + required() + ' positions. Deselect a cell to change your answer.');
+            return;
+          }
+          render();
+          setFeedback(picks.size === required()
+            ? 'All positions selected. Check your answer when ready.'
+            : picks.size + ' of ' + required() + ' positions selected.');
+        });
+        // Arrow-key navigation in addition to standard Tab / Shift+Tab and Enter / Space.
+        tile.addEventListener('keydown', (event) => {
+          if (phase !== 'recall') return;
+          const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 };
+          if (!(event.key in moves)) return;
+          const next = index + moves[event.key];
+          if (next < 0 || next >= tiles.length) return;
+          if (event.key === 'ArrowLeft' && index % 4 === 0) return;
+          if (event.key === 'ArrowRight' && index % 4 === 3) return;
+          event.preventDefault();
+          tiles[next].focus();
+        });
+      });
+
+      render();
+      setFeedback('Start a round to reveal a new pattern.');
+    })();
+  </script>
+</body>
+</html>

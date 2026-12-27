@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The UC College of Criminal Justice Education organizational structure, faculty directory, program chairs, coordinators, and administrative support personnel.">
+  <meta name="theme-color" content="#10392b">
+  <title>Faculty &amp; Staff | UC College of Criminal Justice Education</title>
+  <link rel="icon" type="image/png" href="../i_uccjelogo.png">
+  <style>
+    :root {
+      --pine: #10392b;
+      --forest: #174b38;
+      --green: #276547;
+      --sage: #dfece3;
+      --mist: #edf3ee;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --ink: #1b2d24;
+      --muted: #53635a;
+      --border: #dbe5dc;
+      --max: 1260px;
+      font-family: "Century Gothic", Avenir, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.028em; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); color: var(--pine); font-weight: 720; }
+    :focus-visible { outline: 3px solid #8abc9b; outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 72px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; z-index: 100; left: 16px; top: -100px;
+      padding: 12px 18px; background: var(--white); color: var(--pine);
+      border: 2px solid var(--green); border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Two actual institutional marks framing a centered masthead. */
+    .site-header { background: var(--white); }
+    .masthead { display: flex; justify-content: center; padding: 23px 0 25px; }
+    .brand {
+      display: grid; grid-template-columns: 106px minmax(0, auto) 106px;
+      gap: 24px; align-items: center; width: fit-content; max-width: 100%;
+    }
+    .brand-mark { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .brand-logo { width: 78px; height: 88px; object-fit: contain; }
+    .brand-logo.ccje { width: 94px; height: 88px; }
+    .brand-text { text-align: center; min-width: 0; }
+    .university {
+      display: block; color: var(--green); font-size: .82rem; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; line-height: 1.35;
+    }
+    .college { color: var(--pine); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 750; max-width: 760px; }
+    .nav-bar { background: var(--pine); color: var(--white); border-bottom: 3px solid #7da58a; }
+    .nav-container { display: flex; align-items: center; justify-content: center; }
+    .site-nav { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1.5vw, 26px); width: 100%; }
+    .site-nav a {
+      color: #e6efe8; font-weight: 650; font-size: .91rem; white-space: nowrap;
+      min-height: 56px; display: inline-flex; justify-content: center; align-items: center;
+      padding: 12px 13px; position: relative;
+    }
+    .site-nav a:hover { color: var(--white); background: #ffffff0e; }
+    .site-nav a[aria-current="page"]::after {
+      content: ""; position: absolute; height: 3px;
+      left: 13px; right: 13px; bottom: 0; background: #bcd7c1;
+    }
+    .site-nav .nav-drive {
+      min-height: 38px; margin: 8px 0 8px 8px; border-radius: 7px;
+      padding: 8px 15px; background: #e1eee4; color: var(--pine); gap: 10px;
+    }
+    .site-nav .nav-drive:hover { background: var(--white); color: var(--pine); }
+    .arrow { font-size: 1.15em; line-height: 1; }
+    .menu-toggle {
+      display: none; align-items: center; gap: 10px; color: var(--white);
+      background: transparent; border: 0; padding: 14px 0; font-weight: 650;
+      cursor: pointer;
+    }
+    .menu-toggle[hidden] { display: none; }
+    .menu-toggle span { display: inline-block; position: relative; width: 16px; height: 12px; border-top: 2px solid; border-bottom: 2px solid; }
+    .menu-toggle span::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid; }
+
+
+    .page-intro { color: var(--white); background: linear-gradient(120deg, var(--pine), #225a41); }
+    .page-intro-inner { padding: 49px 0 51px; }
+    .page-title { color: var(--white); font-size: clamp(2.4rem, 4.6vw, 4rem); font-weight: 750; line-height: 1.08; letter-spacing: -.045em; margin-bottom: 13px; }
+    .page-description { color: #deebe1; font-size: 1.04rem; line-height: 1.7; max-width: 680px; }
+    .organization { padding: 50px 0 57px; }
+    .section-heading { margin: 0 0 25px; }
+    .section-heading h2 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); color: var(--pine); }
+    .dean-card { background: var(--forest); color: var(--white); border-radius: 14px; padding: 27px 31px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 27px; }
+    .dean-label { color: #c7e1ce; font-size: .91rem; font-weight: 700; margin-bottom: 6px; }
+    .dean-name { color: var(--white); font-size: clamp(1.48rem, 2.5vw, 2rem); font-weight: 750; }
+    .dean-roles { border-left: 1px solid #ffffff35; padding-left: 27px; }
+    .dean-roles h3 { font-size: .91rem; color: #c7e1ce; font-weight: 700; margin: 0 0 7px; }
+    .dean-roles p { font-size: .98rem; color: #f1f7f2; line-height: 1.5; }
+    .dean-roles p + p { margin-top: 5px; }
+    .group-title { font-size: 1.3rem; font-weight: 750; color: var(--pine); margin: 0 0 15px; }
+    .chair-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .role-card { background: var(--white); border: 1px solid var(--border); border-radius: 11px; padding: 23px; box-shadow: 0 4px 16px #153d2810; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .role-card h4 { font-size: .88rem; font-weight: 700; color: var(--green); line-height: 1.45; margin: 0; }
+    .role-card .person-name { font-size: 1.06rem; font-weight: 750; line-height: 1.4; color: var(--ink); margin-top: auto; overflow-wrap: anywhere; }
+    .person-detail { color: var(--muted); font-size: .81rem; line-height: 1.5; }
+    .planned-note { color: var(--muted); font-size: .84rem; margin: 13px 0 0; }
+    .support-section { margin-top: 34px; }
+    .support-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .support-grid .role-card { min-height: 122px; }
+    .directory-section { padding: 49px 0 58px; background: var(--mist); border-top: 1px solid var(--border); }
+    .directory-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 24px; }
+    .directory-head .section-heading { margin: 0; }
+    .section-summary { color: var(--muted); font-size: .94rem; margin-top: 6px; }
+    .search-panel { display: none; min-width: min(100%, 320px); }
+    .js .search-panel { display: block; }
+    .search-label { display: block; color: var(--pine); font-size: .82rem; font-weight: 750; margin-bottom: 5px; }
+    .search-controls { display: flex; gap: 7px; }
+    .search-input { width: 100%; min-width: 0; font: inherit; font-size: .92rem; color: var(--ink); padding: 10px 12px; border: 1px solid #aebfb0; border-radius: 7px; background: var(--white); min-height: 42px; }
+    .search-input::placeholder { color: #627067; }
+    .clear-search { min-height: 42px; padding: 8px 12px; font-size: .85rem; font-weight: 700; border: 1px solid #b6c8b9; border-radius: 7px; color: var(--pine); background: var(--white); cursor: pointer; }
+    .clear-search:hover { background: #e2ede4; }
+    .clear-search[hidden] { display: none; }
+    .results { font-size: .82rem; color: var(--muted); margin-top: 6px; min-height: 1.4em; }
+    .directory-group { overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: var(--white); box-shadow: 0 4px 16px #143b2510; }
+    .directory-group + .directory-group { margin-top: 20px; }
+    .directory-group[hidden] { display: none; }
+    .directory-group-header { background: #dfebe2; padding: 17px 23px; display: flex; align-items: center; gap: 12px; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .directory-group-header h3 { color: var(--pine); font-size: 1.18rem; font-weight: 750; }
+    .directory-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dir-person { padding: 18px 23px; min-height: 74px; display: flex; flex-direction: column; justify-content: center; gap: 3px; border-bottom: 1px solid #e7eee7; border-right: 1px solid #e7eee7; }
+    .dir-person[hidden] { display: none; }
+    .dir-person-name { color: var(--ink); font-size: 1rem; line-height: 1.4; font-weight: 680; overflow-wrap: anywhere; }
+    .dir-email { align-self: flex-start; max-width: 100%; color: var(--green); font-size: .82rem; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
+    .dir-email:hover, .dir-email:focus-visible { color: var(--pine); }
+    .dir-role { color: var(--green); font-size: .79rem; line-height: 1.5; font-weight: 650; }
+    .dir-alternate { color: var(--muted); font-size: .79rem; line-height: 1.5; }
+    .no-results { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 24px; color: var(--muted); }
+    .no-results[hidden] { display: none; }
+    .site-footer { padding: 34px 0; background: var(--pine); color: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-name { font-size: 1.05rem; font-weight: 720; line-height: 1.45; margin-bottom: 4px; }
+    .footer-university, .footer-location { color: #bfd4c5; font-size: .88rem; }
+    @media (max-width: 1060px) {
+      .container { width: calc(100% - 48px); }
+      .brand { grid-template-columns: 90px minmax(0, auto) 90px; gap: 16px; }
+      .brand-logo { width: 66px; height: 77px; }
+      .brand-logo.ccje { width: 81px; height: 77px; }
+      .site-nav a { padding-inline: 9px; font-size: .85rem; }
+      .site-nav a[aria-current="page"]::after { left: 9px; right: 9px; }
+      .role-card { padding: 20px; }
+      .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .directory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .container { width: calc(100% - 36px); }
+      .masthead { padding: 18px 0 21px; }
+      .brand { grid-template-columns: 70px minmax(0, auto) 70px; gap: 13px; }
+      .brand-logo { width: 58px; height: 68px; }
+      .brand-logo.ccje { width: 68px; height: 68px; }
+      .university { font-size: .73rem; letter-spacing: .07em; }
+      .college { font-size: clamp(1.22rem, 3.4vw, 1.7rem); }
+      .nav-container { display: block; }
+      .menu-toggle { display: flex; }
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 0 0 12px; }
+      .site-nav a { min-height: 44px; justify-content: flex-start; padding: 10px 12px; white-space: normal; border-radius: 6px; }
+      .site-nav a[aria-current="page"] { background: #ffffff14; }
+      .site-nav a[aria-current="page"]::after { content: none; }
+      .site-nav .nav-drive { margin: 0; justify-content: space-between; min-height: 44px; }
+      .js .site-nav[data-open="false"] { display: none; }
+      .page-intro-inner { padding: 35px 0 38px; }
+      .organization, .directory-section { padding: 37px 0 43px; }
+      .chair-grid { grid-template-columns: 1fr; gap: 12px; }
+      .role-card { gap: 7px; }
+      .support-grid { gap: 12px; }
+      .support-grid .role-card { min-height: 0; }
+      .directory-head { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+      .search-panel { width: 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+    @media (max-width: 540px) {
+      .dean-card { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+      .dean-roles { border-left: 0; padding-left: 0; border-top: 1px solid #ffffff35; padding-top: 15px; }
+      .support-grid { grid-template-columns: 1fr; }
+      .directory-list { grid-template-columns: 1fr; }
+      .dir-person { min-height: 60px; padding: 14px 19px; border-right: 0; }
+      .directory-group-header { padding: 15px 19px; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .brand { grid-template-columns: 47px minmax(0, 1fr) 47px; gap: 9px; }
+      .brand-logo { width: 44px; height: 55px; }
+      .brand-logo.ccje { width: 47px; height: 55px; }
+      .university { font-size: .63rem; letter-spacing: .055em; margin-bottom: 5px; }
+      .college { font-size: clamp(1.05rem, 4vw, 1.22rem); }
+      .page-title { font-size: 2.45rem; }
+      .page-description { font-size: .96rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <div class="brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../i_uclogo.png" width="728" height="939" alt="University of the Cordilleras logo">
+        </span>
+        <div class="brand-text">
+          <span class="university">University of the Cordilleras</span>
+          <p class="college">College of Criminal Justice Education</p>
+        </div>
+        <span class="brand-mark">
+          <img class="brand-logo ccje" src="../i_uccjelogo.png" width="927" height="887" alt="College of Criminal Justice Education logo">
+        </span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="container nav-container">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span>Navigation</button>
+        <nav class="site-nav" id="site-nav" data-open="false" aria-label="Main navigation">
+          <a href="https://ucdatadrive.github.io/">Home</a>
+          <a href="https://ucdatadrive.github.io/#vmo" aria-label="About / VMO: Vision, Mission and Objectives">About / VMO</a>
+          <a href="coacademicprogram.html">Academics</a>
+          <a href="cofacultystaff.html" aria-current="page">Faculty &amp; Staff</a>
+          <a href="coresource.html">Resource Hub</a>
+          <a class="nav-drive" href="../repository/rewarning.html">Datadrive <span class="arrow" aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-intro" aria-labelledby="page-heading">
+      <div class="container page-intro-inner">
+        <h1 class="page-title" id="page-heading">Faculty &amp; Staff</h1>
+        <p class="page-description">College leadership, program chairs, coordinators, faculty members, and administrative support personnel.</p>
+      </div>
+    </section>
+    <section class="organization" aria-labelledby="organization-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="organization-heading">Organizational Structure</h2>
+        </div>
+        <article class="dean-card" aria-label="College Dean and concurrent program chair designations">
+          <div>
+            <p class="dean-label">College Dean</p>
+            <p class="dean-name">Dr. Robino D. Cawi</p>
+          </div>
+          <div class="dean-roles">
+            <h3>Concurrent Program Chair</h3>
+            <p>Master of Science in Criminal Justice</p>
+            <p>Doctor of Philosophy in Criminal Justice</p>
+          </div>
+        </article>
+        <section aria-labelledby="chairs-heading">
+          <h3 class="group-title" id="chairs-heading">Program Chairs</h3>
+          <div class="chair-grid">
+            <article class="role-card">
+              <h4>Bachelor of Science in Criminology</h4>
+              <p class="person-name">Dr. Djoana May P. Aoas-Tabaoican</p>
+            </article>
+            <article class="role-card">
+              <h4>Bachelor of Forensic Science</h4>
+              <p class="person-name">Ms. Fiona Diosalyn A. Laguio, MSCJ</p>
+            </article>
+            <article class="role-card">
+              <h4>Master of Science in Forensic Science</h4>
+              <p class="person-name">Dr. Christian T. Pascual</p>
+            </article>
+          </div>
+          <p class="planned-note">The Bachelor of Science in Cybercriminology is not yet offered; no program chair is listed.</p>
+        </section>
+        <section class="support-section" aria-labelledby="support-heading">
+          <h3 class="group-title" id="support-heading">Coordinators &amp; Support Personnel</h3>
+          <div class="support-grid">
+            <article class="role-card">
+              <h4>College Secretary</h4>
+              <p class="person-name">Ms. Racquel A. Almerino</p>
+            </article>
+            <article class="role-card">
+              <h4>Laboratory Custodian</h4>
+              <p class="person-name">Ms. Kyla Mae C. Rafanan</p>
+            </article>
+            <article class="role-card">
+              <h4>LMS Coordinator</h4>
+              <p class="person-name">Mr. Dx Mercado</p>
+            </article>
+            <article class="role-card">
+              <h4>ROTC Coordinator</h4>
+              <p class="person-name">Mr. Thomas P. Eguid</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="directory-section" id="faculty-directory" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="directory-head">
+          <div class="section-heading">
+            <h2 id="directory-heading">Faculty Directory</h2>
+            <p class="section-summary">32 faculty members across Criminology, Forensic Science, and Graduate School.</p>
+          </div>
+          <div class="search-panel">
+            <label class="search-label" for="faculty-search">Find a faculty member</label>
+            <div class="search-controls">
+              <input class="search-input" type="search" id="faculty-search" placeholder="Search name, program, or role" autocomplete="off" aria-describedby="search-results">
+              <button class="clear-search" id="clear-search" type="button" hidden>Clear</button>
+            </div>
+            <p class="results" id="search-results" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <section class="directory-group" id="criminology" aria-labelledby="criminology-heading" data-group="Criminology">
+          <header class="directory-group-header">
+            <h3 id="criminology-heading">Criminology</h3>
+          </header>
+          <ul class="directory-list">
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Charlene L. Agrito</span>
+              <a class="dir-email" href="mailto:clagrito@uc-bcf.edu.ph">clagrito@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Ben Ceazar Q. Angel</span>
+              <a class="dir-email" href="mailto:bqangel@uc-bcf.edu.ph">bqangel@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Wilson P. Banasen</span>
+              <a class="dir-email" href="mailto:wpbanasen@uc-bcf.edu.ph">wpbanasen@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Jenille Ann A. Bangilan</span>
+              <a class="dir-email" href="mailto:jabangilan@uc-bcf.edu.ph">jabangilan@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Rico Jay D. Barcena</span>
+              <a class="dir-email" href="mailto:rdbarcena@uc-bcf.edu.ph">rdbarcena@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Alfred B. Batocong</span>
+              <a class="dir-email" href="mailto:abbatocong@uc-bcf.edu.ph">abbatocong@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Cherry Ann A. Cabarrubias</span>
+              <a class="dir-email" href="mailto:cacabarrubias@uc-bcf.edu.ph">cacabarrubias@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Jolina C. Casem</span>
+              <a class="dir-email" href="mailto:jc-casem@uc-bcf.edu.ph">jc-casem@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Thomas P. Eguid</span>
+              <a class="dir-email" href="mailto:tpeguid@uc-bcf.edu.ph">tpeguid@uc-bcf.edu.ph</a>
+              <span class="dir-role">ROTC Coordinator</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Nathalie P. Esteban</span>
+              <a class="dir-email" href="mailto:npesteban@uc-bcf.edu.ph">npesteban@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Keziah Nicole D. Fernandez</span>
+              <a class="dir-email" href="mailto:kdfernandez@uc-bcf.edu.ph">kdfernandez@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Dario F. Guinayen</span>
+              <a class="dir-email" href="mailto:dfguinayen@uc-bcf.edu.ph">dfguinayen@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. George Henry A. Manipon</span>
+              <a class="dir-email" href="mailto:gamanipon@uc-bcf.edu.ph">gamanipon@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Maurice Jr. C. Nabunat</span>
+              <a class="dir-email" href="mailto:mcnabunat@uc-bcf.edu.ph">mcnabunat@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Scyld C. Segundo</span>
+              <a class="dir-email" href="mailto:scsegundo@uc-bcf.edu.ph">scsegundo@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Lanie F. Toriao</span>
+              <a class="dir-email" href="mailto:lftoriao@uc-bcf.edu.ph">lftoriao@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Phoebe B. Ullalim-Pasiwen</span>
+              <a class="dir-email" href="mailto:pbullalim-pasiwen@uc-bcf.edu.ph">pbullalim-pasiwen@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Jose B. Wacangan</span>
+              <a class="dir-email" href="mailto:jbwacangan@uc-bcf.edu.ph">jbwacangan@uc-bcf.edu.ph</a>
+            </li>
+          </ul>
+        </section>
+        <section class="directory-group" id="forensic-science" aria-labelledby="forensic-science-heading" data-group="Forensic Science">
+          <header class="directory-group-header">
+            <h3 id="forensic-science-heading">Forensic Science</h3>
+          </header>
+          <ul class="directory-list">
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Corazon A. Alhido-Sacpa</span>
+              <a class="dir-email" href="mailto:casacpa@uc-bcf.edu.ph">casacpa@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Sarah Mae C. Bazar</span>
+              <a class="dir-email" href="mailto:scbazar@uc-bcf.edu.ph">scbazar@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Charmaigne O. Doga-ong</span>
+              <a class="dir-email" href="mailto:codoga-ong@uc-bcf.edu.ph">codoga-ong@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Jessa Fe M. Dulnuan</span>
+              <a class="dir-email" href="mailto:jmdulnuan@uc-bcf.edu.ph">jmdulnuan@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Ms. Fiona Diosalyn A. Laguio, MSCJ</span>
+              <a class="dir-email" href="mailto:falaguio@uc-bcf.edu.ph">falaguio@uc-bcf.edu.ph</a>
+              <span class="dir-role">Program Chair · Bachelor of Forensic Science</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Mr. Dx Mercado</span>
+              <a class="dir-email" href="mailto:drmercado@up.edu.ph">drmercado@up.edu.ph</a>
+              <span class="dir-role">LMS Coordinator</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Atty. Annie Joy A. Par-ogan</span>
+              <a class="dir-email" href="mailto:aapar-ogan@uc-bcf.edu.ph">aapar-ogan@uc-bcf.edu.ph</a>
+            </li>
+          </ul>
+        </section>
+        <section class="directory-group" id="graduate-school" aria-labelledby="graduate-school-heading" data-group="Graduate School">
+          <header class="directory-group-header">
+            <h3 id="graduate-school-heading">Graduate School</h3>
+          </header>
+          <ul class="directory-list">
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Djoana May P. Aoas-Tabaoican</span>
+              <a class="dir-email" href="mailto:dpaoas@uc-bcf.edu.ph">dpaoas@uc-bcf.edu.ph</a>
+              <span class="dir-role">Program Chair · BS Criminology</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Debbie Karyle F. Arquero</span>
+              <a class="dir-email" href="mailto:dfarquero@uc-bcf.edu.ph">dfarquero@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Robino D. Cawi</span>
+              <a class="dir-email" href="mailto:rdcawi@uc-bcf.edu.ph">rdcawi@uc-bcf.edu.ph</a>
+              <span class="dir-role">College Dean · Program Chair, MS Criminal Justice and PhD Criminal Justice</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Jevilyn P. Madalang</span>
+              <a class="dir-email" href="mailto:jpmadalang@uc-bcf.edu.ph">jpmadalang@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Christian T. Pascual</span>
+              <a class="dir-email" href="mailto:ctpascual@uc-bcf.edu.ph">ctpascual@uc-bcf.edu.ph</a>
+              <span class="dir-role">Program Chair · MS Forensic Science</span>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Darlyn D. Tagarino</span>
+              <a class="dir-email" href="mailto:dtagarino@uc-bcf.edu.ph">dtagarino@uc-bcf.edu.ph</a>
+            </li>
+            <li class="dir-person">
+              <span class="dir-person-name">Dr. Nica D. Togana</span>
+              <a class="dir-email" href="mailto:ndtogana@uc-bcf.edu.ph">ndtogana@uc-bcf.edu.ph</a>
+            </li>
+          </ul>
+        </section>
+        <p class="no-results" id="no-results" hidden>No faculty members match your search.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">College of Criminal Justice Education</p>
+        <p class="footer-university">University of the Cordilleras</p>
+      </div>
+      <p class="footer-location">Baguio City, Philippines</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#site-nav');
+      if (!button || !nav) return;
+      document.documentElement.classList.add('js');
+      button.hidden = false;
+      const setMenu = (open) => {
+        button.setAttribute('aria-expanded', String(open));
+        nav.dataset.open = String(open);
+      };
+      button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      // Keep the institutional text visible during initial deployment if an asset is missing.
+      document.querySelectorAll('.brand-logo').forEach((logo) => {
+        const hideIfMissing = () => { if (!logo.naturalWidth) logo.style.visibility = 'hidden'; };
+        logo.addEventListener('error', hideIfMissing);
+        if (logo.complete) hideIfMissing();
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const field = document.querySelector('#faculty-search');
+      const clear = document.querySelector('#clear-search');
+      const groups = Array.from(document.querySelectorAll('.directory-group'));
+      const feedback = document.querySelector('#search-results');
+      const empty = document.querySelector('#no-results');
+      if (!field || !clear || !feedback || !empty) return;
+      const normal = (s) => s.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const total = document.querySelectorAll('.dir-person').length;
+      const update = () => {
+        const terms = normal(field.value.trim()).split(/\s+/).filter(Boolean);
+        let matches = 0;
+        for (const group of groups) {
+          const entries = Array.from(group.querySelectorAll('.dir-person'));
+          let count = 0;
+          for (const entry of entries) {
+            const searchable = normal(entry.textContent + ' ' + group.dataset.group);
+            const visible = terms.every(term => searchable.includes(term));
+            entry.hidden = !visible;
+            if (visible) count++;
+          }
+          matches += count;
+          group.hidden = count === 0;
+
+        }
+        feedback.textContent = terms.length ? matches + ' of ' + total + ' faculty found' : '';
+        empty.hidden = matches !== 0;
+        clear.hidden = !field.value;
+      };
+      field.addEventListener('input', update);
+      clear.addEventListener('click', () => { field.value = ''; update(); field.focus(); });
+      update();
+    })();
+  </script>
+</body>
+</html>
